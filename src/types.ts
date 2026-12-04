@@ -5,6 +5,12 @@ export interface EducationItem {
   year: string;
 }
 
+export interface SkillGroup {
+  category: string;
+  skills: {
+    name: string;
+  }[];
+}
 export interface ProjectItem {
   id: string;
   title: string;
@@ -52,6 +58,7 @@ export interface ResumeData {
   dockerHub?: string;
   instagram?: string;
   education: EducationItem[];
+  skills: SkillGroup[];
   projects: ProjectItem[];
   learningProgress: LearningProgress;
   certificationsList: string[];

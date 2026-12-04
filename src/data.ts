@@ -28,6 +28,51 @@ export const resumeData: ResumeData = {
       year: "2020"
     }
   ],
+  skills: [
+  {
+    category: "Programming Languages",
+    skills: [
+      { name: "Python" },
+      { name: "Go" },
+      { name: "C++" },
+    ],
+  },
+  {
+    category: "Cloud & DevOps",
+    skills: [
+      { name: "AWS EC2" },
+      { name: "AWS S3" },
+      { name: "Docker" },
+      { name: "Docker Compose" },
+      { name: "Kubernetes" },
+      { name: "Terraform" },
+      { name: "GitHub Actions" },
+      { name: "CI/CD" },
+    ],
+  },
+  {
+    category: "Monitoring & Observability",
+    skills: [
+      { name: "Prometheus" },
+      { name: "Grafana" },
+      { name: "Alertmanager" },
+      { name: "Nginx" },
+      { name: "Logging" },
+    ],
+  },
+  {
+    category: "Systems & Backend",
+    skills: [
+      { name: "Linux" },
+      { name: "Git & GitHub" },
+      { name: "PostgreSQL" },
+      { name: "FastAPI" },
+      { name: "REST APIs" },
+      { name: "Computer Networks" },
+      { name: "Operating Systems" },
+    ],
+  },
+],
   projects: [
     {
       id: "glassbox",

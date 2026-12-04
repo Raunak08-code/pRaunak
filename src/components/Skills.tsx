@@ -13,122 +13,127 @@ import {
   Eye,
   Filter,
   GitBranch,
+  Github,
   Network,
   Search,
   Server,
   ScrollText,
   Terminal,
   Wrench,
+  Workflow,
+  type LucideIcon,
 } from "lucide-react";
 import { resumeData } from "../data";
+
+const skillIcons: Record<string, LucideIcon> = {
+  Python: Code2,
+  Go: Code2,
+  "C++": Braces,
+  "AWS EC2": Server,
+  "AWS S3": Database,
+  Docker: Box,
+  "Docker Compose": Blocks,
+  Kubernetes: Network,
+  Terraform: Workflow,
+  "GitHub Actions": Workflow,
+  "CI/CD": GitBranch,
+  Prometheus: Activity,
+  Alertmanager: Bell,
+  Grafana: BarChart3,
+  Nginx: Server,
+  Logging: ScrollText,
+  Observability: Eye,
+  Linux: Terminal,
+  "Git & GitHub": Github,
+  Git: GitBranch,
+  PostgreSQL: Database,
+  FastAPI: Braces,
+  "REST APIs": Braces,
+  "Operating Systems": Cpu,
+  "Computer Networks": Network,
+  Databases: Database,
+  "FastAPI Swagger": Braces,
+};
 
 export default function Skills() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const categories = ["All", ...resumeData.skills.map(group => group.category)];
+  const categories = ["All", ...resumeData.skills.map((group) => group.category)];
+  const normalizedSearch = searchTerm.trim().toLowerCase();
+  const filteredSkills = resumeData.skills.flatMap((group) => {
+    if (selectedCategory !== "All" && group.category !== selectedCategory) return [];
 
-  // Filter skills based on tab selection & search text
-  const filteredSkills = resumeData.skills.map(group => {
-    // If we've selected a category, only let this matching group through
-    if (selectedCategory !== "All" && group.category !== selectedCategory) {
-      return null;
-    }
-    
-    // Filter skills inside the group matching search text term
-    const matched = group.skills.filter(skill =>
-      skill.name.toLowerCase().includes(searchTerm.toLowerCase())
+    const skills = group.skills.filter((skill) =>
+      skill.name.toLowerCase().includes(normalizedSearch),
     );
 
-    if (matched.length === 0) return null;
-
-    return {
-      category: group.category,
-      skills: matched
-    };
-  }).filter(Boolean) as typeof resumeData.skills;
+    return skills.length ? [{ ...group, skills }] : [];
+  });
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
+      case "Programming Languages":
       case "Programming & Scripting":
-        return <BrainCircuit className="h-5 w-5 text-[#8290A5]" />;
+        return <BrainCircuit aria-hidden="true" />;
       case "Cloud & DevOps":
-        return <Server className="h-5 w-5 text-[#8290A5]" />;
+        return <Server aria-hidden="true" />;
+      case "Monitoring & Observability":
       case "Monitoring & Reliability":
-        return <Activity className="h-5 w-5 text-[#8290A5]" />;
+        return <Activity aria-hidden="true" />;
+      case "Systems & Backend":
+        return <Server aria-hidden="true" />;
       default:
-        return <Wrench className="h-5 w-5 text-[#8290A5]" />;
-    }
-  };
-
-  const getSkillIcon = (name: string) => {
-    switch (name) {
-      case "Python": return <Code2 />;
-      case "C++": return <Braces />;
-      case "Docker": return <Box />;
-      case "Docker Compose": return <Blocks />;
-      case "Kubernetes": return <Network />;
-      case "CI/CD": return <GitBranch />;
-      case "Prometheus": return <Activity />;
-      case "Alertmanager": return <Bell />;
-      case "Grafana": return <BarChart3 />;
-      case "Nginx": return <Server />;
-      case "Logging": return <ScrollText />;
-      case "Observability": return <Eye />;
-      case "Linux": return <Terminal />;
-      case "Git": return <GitBranch />;
-      case "Operating Systems": return <Cpu />;
-      case "Computer Networks": return <Network />;
-      case "Databases": return <Database />;
-      case "FastAPI Swagger": return <Braces />;
-      default: return <Wrench />;
+        return <Wrench aria-hidden="true" />;
     }
   };
 
   return (
     <section
       id="skills"
-      className="py-20 bg-[#090B0E] transition-colors duration-500 border-b border-[#20242C]"
+      className="w-full min-w-0 border-b border-[#343B55]/50 bg-[#090B0E] py-16 transition-colors duration-300 sm:py-20"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Heading */}
-        <div className="text-center mb-12">
-          <h2 className="font-sans font-extrabold text-3xl sm:text-4xl text-[#F2F4F7] uppercase tracking-tight">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 text-center sm:mb-12">
+          <h2 className="font-sans text-2xl font-extrabold uppercase tracking-tight text-[#F2F4F7] sm:text-3xl">
             Technical Arsenal
           </h2>
-          <div className="mt-2 h-1 w-16 bg-[#343B55] mx-auto rounded-full" />
-          <p className="text-sm text-[#8290A5] mt-3 font-mono">
-            Technical skills and systems experience
+          <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-[#343B55]" />
+          <p className="mt-3 font-mono text-sm text-[#8290A5]">
+            Filter skills by name or category
           </p>
         </div>
 
-        {/* Filters and Search panel container */}
-        <div className="flex flex-col md:flex-row items-center gap-4 justify-between mb-10 max-w-5xl mx-auto">
-          {/* Search bar input */}
+        <div className="mx-auto mb-8 flex max-w-5xl flex-col items-stretch justify-between gap-3 sm:mb-10 md:flex-row md:items-center md:gap-5">
           <div className="relative w-full md:max-w-xs">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8290A5]" />
+            <Search
+              aria-hidden="true"
+              className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8290A5]"
+            />
             <input
-              type="text"
+              type="search"
               id="skill-search-input"
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search skill (e.g. docker, c++)..."
-              className="w-full pl-10 pr-4 py-2.5 bg-[#20242C] border border-[#343B55] rounded-xl text-sm font-sans text-[#F2F4F7] placeholder-[#8290A5] focus:outline-none focus:ring-1 focus:ring-[#343B55] focus:border-[#343B55]"
+              onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder="Search skills..."
+              aria-label="Search skills"
+              className="w-full rounded-xl border border-[#343B55]/70 bg-[#20242C] py-2.5 pl-10 pr-4 font-sans text-sm text-[#F2F4F7] placeholder:text-[#8290A5] focus:border-[#8290A5] focus:outline-none focus:ring-1 focus:ring-[#8290A5]/50"
             />
           </div>
 
-          {/* Filtering Chips slider */}
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 whitespace-nowrap">
-            <Filter className="h-4 w-4 text-[#8290A5] hidden md:inline" />
-            {categories.map(category => (
+          <div className="flex w-full items-center gap-1.5 overflow-x-auto pb-1 md:w-auto md:pb-0">
+            <Filter aria-hidden="true" className="hidden h-4 w-4 shrink-0 text-[#8290A5] md:block" />
+            {categories.map((category) => (
               <button
                 key={category}
                 id={`skill-filter-${category.replace(/[^a-zA-Z0-9]/g, "-")}`}
+                type="button"
+                aria-pressed={selectedCategory === category}
                 onClick={() => setSelectedCategory(category)}
-                className={`text-xs px-3 py-2 rounded-xl font-medium transition-all cursor-pointer ${
+                className={`shrink-0 rounded-lg border px-3 py-2 font-sans text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8290A5] ${
                   selectedCategory === category
-                    ? "bg-[#343B55] text-[#F2F4F7] shadow-sm"
-                    : "bg-[#20242C] hover:bg-[#343B55] text-[#8290A5] border border-[#343B55]/60"
+                    ? "border-[#343B55] bg-[#343B55] text-[#F2F4F7]"
+                    : "border-[#343B55]/60 bg-[#20242C] text-[#8290A5] hover:border-[#8290A5]/70 hover:text-[#F2F4F7]"
                 }`}
               >
                 {category}
@@ -137,46 +142,51 @@ export default function Skills() {
           </div>
         </div>
 
-        {/* Filtered Skills Grid Output */}
-        <div className="grid grid-cols-1 md:grid-cols-2 items-start gap-x-6 gap-y-8 md:gap-x-8 md:gap-y-10 max-w-5xl mx-auto">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-5 sm:gap-6">
           {filteredSkills.map((group) => (
-            <div
+            <article
               key={group.category}
               id={`skill-group-${group.category.replace(/[^a-zA-Z0-9]/g, "-")}`}
-              className="bg-[#20242C] border border-[#343B55]/60 p-6 rounded-2xl shadow-sm flex flex-col justify-between"
+              className="min-w-0 rounded-2xl border border-[#343B55]/55 bg-[#20242C] p-5 sm:p-6"
             >
-              <div>
-                <div className="flex items-center gap-2 mb-6 pb-3 border-b border-[#343B55]/60">
+              <div className="mb-5 flex items-center gap-2.5 border-b border-[#343B55]/60 pb-3">
+                <span className="flex h-5 w-5 items-center justify-center text-[#8290A5] [&>svg]:h-5 [&>svg]:w-5">
                   {getCategoryIcon(group.category)}
-                  <h3 className="font-sans font-bold text-base text-[#F2F4F7]">
-                    {group.category}
-                  </h3>
-                </div>
+                </span>
+                <h3 className="font-sans text-base font-bold text-[#F2F4F7]">
+                  {group.category}
+                </h3>
+              </div>
 
-                <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 lg:gap-y-8">
-                  {group.skills.map((skill, sidx) => (
-                    <div
-                      key={sidx}
+              <ul className="grid min-w-0 grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 lg:gap-4">
+                {group.skills.map((skill) => {
+                  const SkillIcon = skillIcons[skill.name] ?? Code2;
+
+                  return (
+                    <li
+                      key={skill.name}
                       id={`skill-item-${skill.name.toLowerCase()}`}
-                      className="h-[132px] rounded-xl border border-[#343B55]/70 bg-[#090B0E]/50 px-3 py-3 flex flex-col items-center justify-center text-center gap-3 transition-colors hover:border-[#8290A5]/60 hover:bg-[#252A34]"
+                      className="flex min-h-28 flex-col items-center justify-center gap-3 rounded-xl border border-[#343B55]/55 bg-[#090B0E]/60 px-2.5 py-3 text-center transition-colors duration-150 hover:border-[#8290A5]/60 hover:bg-[#090B0E]"
                     >
-                      <div className="h-10 w-10 flex-none flex items-center justify-center text-[#8290A5] [&>svg]:h-9 [&>svg]:w-9" aria-hidden="true">
-                        {getSkillIcon(skill.name)}
-                      </div>
-                      <span className="w-full text-sm leading-5 font-mono font-medium text-[#F2F4F7]">
+                      <SkillIcon
+                        aria-hidden="true"
+                        className="h-8 w-8 shrink-0 text-[#8290A5]"
+                        strokeWidth={1.8}
+                      />
+                      <span className="w-full text-balance font-mono text-xs font-medium leading-5 text-[#F2F4F7] sm:text-sm">
                         {skill.name}
                       </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </article>
           ))}
 
           {filteredSkills.length === 0 && (
-            <div className="col-span-1 md:col-span-2 text-center py-12 text-[#8290A5] mt-4">
-              <p className="font-mono text-sm">No skills found Matching "{searchTerm}" or selected tags.</p>
-            </div>
+            <p className="col-span-full py-10 text-center font-mono text-sm text-[#8290A5]">
+              No skills found for “{searchTerm}”.
+            </p>
           )}
         </div>
       </div>

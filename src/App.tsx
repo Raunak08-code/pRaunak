@@ -39,10 +39,7 @@ export default function App() {
   }, []);
 
   const handleDownloadResume = () => {
-    const btn = document.getElementById("floating-resume-download-btn");
-    if (btn) {
-      (btn as HTMLButtonElement).click();
-    }
+    window.open("/Raunak_Pandey_Resume.pdf", "_blank", "noopener,noreferrer");
   };
 
   return (

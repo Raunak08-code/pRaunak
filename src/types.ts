@@ -18,7 +18,7 @@ export interface ProjectItem {
 
 export interface SkillGroup {
   category: string;
-  skills: { name: string; proficiency: number }[];
+  skills: { name: string }[];
 }
 
 export interface BlogPost {

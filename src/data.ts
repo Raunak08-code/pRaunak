@@ -32,41 +32,41 @@ export const resumeData: ResumeData = {
   ],
   skills: [
     {
-      category: "Programming Languages",
+      category: "Programming & Scripting",
       skills: [
-        { name: "C++", proficiency: 85 },
-        { name: "Python", proficiency: 80 },
-        { name: "Golang", proficiency: 70 }
+        { name: "Python" },
+        { name: "C++" }
       ]
     },
     {
       category: "Cloud & DevOps",
       skills: [
-        { name: "Linux (Ubuntu)", proficiency: 90 },
-        { name: "Docker & Compose", proficiency: 85 },
-        { name: "Prometheus & Grafana", proficiency: 80 },
-        { name: "Git & GitHub", proficiency: 85 },
-        { name: "GitHub Actions", proficiency: 75 }
+        { name: "Docker" },
+        { name: "Docker Compose" },
+        { name: "Kubernetes" },
+        { name: "CI/CD" }
       ]
     },
     {
-      category: "Core Concepts",
+      category: "Monitoring & Reliability",
       skills: [
-        { name: "Data Structures & Algorithms", proficiency: 85 },
-        { name: "Object Oriented Programming (OOP)", proficiency: 80 },
-        { name: "Operating Systems", proficiency: 75 },
-        { name: "Computer Networks", proficiency: 75 },
-        { name: "Database Management System", proficiency: 80 }
+        { name: "Prometheus" },
+        { name: "Alertmanager" },
+        { name: "Grafana" },
+        { name: "Nginx" },
+        { name: "Logging" },
+        { name: "Observability" }
       ]
     },
     {
-      category: "Developer Tools & Principles",
+      category: "Systems & Tools",
       skills: [
-        { name: "CI / CD Pipelines", proficiency: 80 },
-        { name: "System Monitoring", proficiency: 80 },
-        { name: "Scripting & Automation", proficiency: 75 },
-        { name: "JSON & YAML", proficiency: 90 },
-        { name: "JIRA", proficiency: 70 }
+        { name: "Linux" },
+        { name: "Git" },
+        { name: "Operating Systems" },
+        { name: "Computer Networks" },
+        { name: "Databases" },
+        { name: "FastAPI Swagger" }
       ]
     }
   ],

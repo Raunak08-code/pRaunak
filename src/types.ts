@@ -9,16 +9,28 @@ export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
-  github: string;
+  github?: string;
   live?: string;
   docker?: string;
+  report?: string;
+  status?: string;
   description: string[];
   tags: string[];
 }
 
-export interface SkillGroup {
-  category: string;
-  skills: { name: string }[];
+export interface LearningModule {
+  title: string;
+  status: string;
+  description: string;
+  link: string;
+}
+
+export interface LearningProgress {
+  platform: string;
+  username: string;
+  level: string;
+  completedModules: number;
+  modules: LearningModule[];
 }
 
 export interface BlogPost {
@@ -33,8 +45,6 @@ export interface BlogPost {
 
 export interface ResumeData {
   name: string;
-  role: string;
-  location: string;
   phone: string;
   email: string;
   linkedin: string;
@@ -42,13 +52,8 @@ export interface ResumeData {
   dockerHub?: string;
   instagram?: string;
   education: EducationItem[];
-  skills: SkillGroup[];
   projects: ProjectItem[];
-  problemSolvingDetails: {
-    description: string[];
-    leetcodeMockSolved: number;
-    skillsTouched: string[];
-  };
+  learningProgress: LearningProgress;
   certificationsList: string[];
   extraActivities: string[];
 }

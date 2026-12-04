@@ -2,123 +2,122 @@ import { ResumeData, BlogPost } from "./types";
 
 export const resumeData: ResumeData = {
   name: "Raunak Pandey",
-  role: "Aspiring DevOps Engineer",
-  location: "Greater Noida, India",
   phone: "+91 8303609789",
   email: "panditraunak.143@gmail.com",
   linkedin: "https://www.linkedin.com/in/raunak-pandey-1801202a0/",
   github: "https://github.com/Raunak08-code",
   dockerHub: "https://hub.docker.com/repositories/raunak08",
-  instagram: "https://www.instagram.com/raukey_/",
+  instagram: "https://www.instagram.com/raukey_?psln=ZDhxZGJqdHB3ZDNx",
   education: [
     {
-      degree: "B.Tech CS-AI",
-      institution: "GL Bajaj Institute of Technology and Management",
-      score: "CGPA: 7.23",
-      year: "2023 - 2027"
+      degree: "B.Tech CSE-AI",
+      institution: "G.L. Bajaj Institute of Technology and Management, Greater Noida, UP",
+      score: "CGPA 7.23/10",
+      year: "2023-2027"
     },
     {
-      degree: "Intermediate",
-      institution: "Saraswati senior secondary Vidya Mandir, Deoria khas, Deoria, UP",
+      degree: "Intermediate (12th)",
+      institution: "Saraswati Senior Secondary Vidya Mandir, Deoria Khas, Deoria, UP",
       score: "81.4%",
       year: "2022"
     },
     {
-      degree: "High School",
-      institution: "Saraswati senior secondary Vidya Mandir, Deoria khas, Deoria, UP",
+      degree: "High School (10th)",
+      institution: "Saraswati Senior Secondary Vidya Mandir, Deoria Khas, Deoria, UP",
       score: "84.8%",
       year: "2020"
     }
   ],
-  skills: [
-    {
-      category: "Programming & Scripting",
-      skills: [
-        { name: "Python" },
-        { name: "C++" }
-      ]
-    },
-    {
-      category: "Cloud & DevOps",
-      skills: [
-        { name: "Docker" },
-        { name: "Docker Compose" },
-        { name: "Kubernetes" },
-        { name: "CI/CD" }
-      ]
-    },
-    {
-      category: "Monitoring & Reliability",
-      skills: [
-        { name: "Prometheus" },
-        { name: "Alertmanager" },
-        { name: "Grafana" },
-        { name: "Nginx" },
-        { name: "Logging" },
-        { name: "Observability" }
-      ]
-    },
-    {
-      category: "Systems & Tools",
-      skills: [
-        { name: "Linux" },
-        { name: "Git" },
-        { name: "Operating Systems" },
-        { name: "Computer Networks" },
-        { name: "Databases" },
-        { name: "FastAPI Swagger" }
-      ]
-    }
-  ],
   projects: [
     {
-      id: "corvina",
-      title: "CORVINA - Automated Email Response System",
-      subtitle: "Containerized Smart Email Processor",
-      github: "https://github.com/Raunak-Pandey/CORVINA",
+      id: "glassbox",
+      title: "GlassBox",
+      subtitle: "Containerized observability and monitoring platform",
+      github: "https://github.com/Raunak08-code/GlassBox",
       description: [
-        "Built a containerized backend system to read incoming emails, detect intent using rule-based analysis, and dispatch automated responses reliably.",
-        "Implemented modular architecture with robust retry handling, structured logging, continuous deployment workflow, and SMTP/IMAP protocol debugging.",
-        "Optimized processing pipeline to operate inside light-weight containers with live status updates."
+        "Developed a multi-container observability platform to track, alert on, and analyze infrastructure and application performance.",
+        "Configured Prometheus metrics, Grafana dashboards, and Alertmanager for system monitoring and alerting.",
+        "Applied DevOps practices to track resource usage and support reliable multi-container deployments."
       ],
-      tags: ["Python FastAPI", "Docker", "IMAP", "SMTP", "REST APIs", "Linux", "Render", "Git & GitHub", "Docker Hub"]
+      tags: ["Docker", "Docker Compose", "Prometheus", "Grafana", "Alertmanager", "Python", "AWS EC2", "ECR", "S3"]
     },
     {
-      id: "glassbox",
-      title: "GlassBox - System Observability Platform",
-      subtitle: "Multi-Container Monitoring & Metrics Hub",
-      github: "https://github.com/Raunak-Pandey/GlassBox",
+      id: "corvina",
+      title: "CORVINA",
+      subtitle: "Automated email processing and response system",
+      github: "https://github.com/Raunak08-code/CORVINA",
       description: [
-        "Developed a multi-container observability platform integrating visualization tools to continuously track, alert, and analyze infrastructure and app performance.",
-        "Designed self-healing automated workflows for metrics collection, dashboard visualization with Prometheus queries (PromQL), and custom alertmanager configurations.",
-        "Applied site-reliability and DevOps best practices for real-time memory, CPU, and disk usage tracking."
+        "Built a containerized backend service that processes incoming email, detects intent, and dispatches automated responses.",
+        "Designed modular workflows with structured logging, retry handling, and SMTP/IMAP protocol integration.",
+        "Added API endpoints with FastAPI and automated delivery workflows."
       ],
-      tags: ["Docker", "Docker-compose", "Prometheus", "Grafana", "Linux", "Python", "System Logs", "CI/CD Setup", "AWS (EC2/ECR/S3)"]
-    }
-    ,
+      tags: ["Python", "FastAPI", "Docker", "IMAP", "SMTP", "REST APIs", "Linux", "GitHub Actions"]
+    },
     {
       id: "my-portfolio",
-      title: "MY portfolio",
-      subtitle: "DevOps Portfolio Website • Raunak.DevOps",
+      title: "Raunak.DevOps Portfolio",
+      subtitle: "Portfolio delivery with Docker, CI/CD, and AWS",
       github: "https://github.com/Raunak08-code/Raunak-DevOps--portfolio",
       live: "https://raunak-dev-ops-portfolio.vercel.app/",
       docker: "https://hub.docker.com/repository/docker/raunak-devops--potfolio",
       description: [
-        "Took an existing web application and transformed it into a production-ready deployment.",
-        "Containerized the application using Docker and published images to Docker Hub.",
-        "Built CI/CD pipeline using GitHub Actions for automated image builds.",
+        "Containerized and deployed this React portfolio as a production web application.",
+        "Automated Docker image builds and publishing with a GitHub Actions CI/CD pipeline.",
         "Deployed on AWS EC2 behind an Nginx reverse proxy."
       ],
       tags: ["Docker", "Docker Hub", "GitHub Actions", "CI/CD", "AWS EC2", "Nginx", "Vite", "React"]
+    },
+    {
+      id: "northstar",
+      title: "NorthStar",
+      subtitle: "Insights for Every Development Journey",
+      github: "https://github.com/Raunak08-code",
+      report: "/docs/northstar-report.pdf",
+      status: "In Development",
+      description: [
+        "NorthStar is an evolving DevOps analytics platform designed to bring development activity, build history, and engineering delivery insights into one place.",
+        "Its long-term vision is to help developers and teams understand their development journey through actionable engineering metrics.",
+        "Current roadmap includes V1: GitHub statistics and build history, V2: deployment metrics, V3: DORA metrics, and V4: team analytics."
+      ],
+      tags: ["Go", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "GitHub REST API", "Webhooks", "Docker"]
+    },
+    {
+      id: "darr-studios",
+      title: "DARR STUDIOS",
+      subtitle: "Independent game development studio",
+      status: "In Development",
+      description: [
+        "An early-stage independent game development studio focused on building original interactive experiences.",
+        "The studio is currently in development, with its identity, production workflow, and first game concepts taking shape."
+      ],
+      tags: ["Game Development", "Interactive Experiences"]
     }
   ],
-  problemSolvingDetails: {
-    description: [
-      "Solved 150+ complex DSA problems on Leetcode utilizing C++ with focus on runtime and memory space complexity optimization.",
-      "Thorough understanding of low-level memory layouts, pointers, custom containers, and standard template library (STL)."
-    ],
-    leetcodeMockSolved: 112,
-    skillsTouched: ["C++ STL", "Time Complexity O(N log N)", "Dynamic Programming", "Recursion", "Memory Safety"]
+  learningProgress: {
+    platform: "Microsoft Learn",
+    username: "raunak08",
+    level: "Level 3",
+    completedModules: 3,
+    modules: [
+      {
+        title: "Plan with DevOps",
+        status: "Completed",
+        description: "Learned about DevOps culture, Agile planning, collaboration and planning projects using GitHub Projects.",
+        link: "https://learn.microsoft.com/en-gb/training/modules/plan-with-devops/"
+      },
+      {
+        title: "Develop with DevOps",
+        status: "Completed",
+        description: "Explored Git, GitHub Flow, source control, continuous integration, shift-left testing and shift-left security.",
+        link: "https://learn.microsoft.com/en-gb/training/modules/develop-with-devops/"
+      },
+      {
+        title: "Deliver with DevOps",
+        status: "Completed",
+        description: "Explored continuous delivery, Infrastructure as Code, deployment practices and CI/CD workflows using GitHub Actions.",
+        link: "https://learn.microsoft.com/en-gb/training/modules/deliver-with-devops/"
+      }
+    ]
   },
   certificationsList: [
     "DevOps Workshop Certification- CloudDevOpsHub (2025) - Hands-On Docker, CI/CD fundamentals, and cloud deployment concepts.",
@@ -132,6 +131,48 @@ export const resumeData: ResumeData = {
 };
 
 export const blogPosts: BlogPost[] = [
+  {
+    id: "microsoft-learn-devops-journey",
+    title: "My DevOps Learning Journey with Microsoft Learn",
+    excerpt: "How Microsoft Learn helped me build a strong foundation in DevOps through practical, hands-on learning and guided modules.",
+    date: "July 23, 2026",
+    readTime: "5 min read",
+    tags: ["Microsoft Learn", "DevOps", "Learning", "Cloud"],
+    content: `# My DevOps Learning Journey with Microsoft Learn
+
+My learning journey pushed me closer to the world of DevOps, and one of the biggest guides along the way was **Microsoft Learn**. It became more than just a learning platform for me — it helped me build a strong foundation, think in a more practical way, and understand how real-world systems actually work.
+> I'm currently at level 4 of it.
+---
+
+## 1. Why Microsoft Learn Stood Out
+What I appreciated most about Microsoft Learn was its structured approach. Instead of just reading theory, it guided me through concepts in a way that felt practical and beginner-friendly. It helped me connect the dots between tools, workflows, and the mindset needed to grow as a DevOps engineer.
+
+## 2. What I Learned Along the Way
+While exploring the platform, I learned many important aspects of becoming a strong DevOps engineer, including:
+- **Version control** and the importance of collaboration
+- **Docker basics** and containerization fundamentals
+- **Container optimization** and efficient workflows
+- **How DevOps practices support development and deployment**
+- **The importance of understanding systems deeply rather than just memorizing commands**
+
+These topics gave me a better grasp of how modern software delivery works and how DevOps brings development and operations closer together.
+
+## 3. The Modules That Helped Me Most
+Some of the learning paths that really shaped my understanding were:
+- **Develop with DevOps**
+- **Deploy with DevOps**
+- **Deliver with DevOps**
+
+These modules helped me see DevOps not just as a set of tools, but as a way of thinking — one that focuses on automation, collaboration, reliability, and continuous improvement.
+
+## 4. My Experience and Takeaway
+What made Microsoft Learn especially valuable for me was the combination of clear explanations and hands-on learning. It didn’t just teach me concepts; it helped me build confidence in applying them. That practical approach made a big difference in my journey and pushed me to explore DevOps more seriously.
+
+## 5. Recommendation
+If you are starting your journey in DevOps or want to strengthen your fundamentals, I highly recommend **Microsoft Learn**. It is a great platform for building a solid base, learning step by step, and developing the mindset needed to grow as a modern engineer.
+
+For anyone looking for a practical and beginner-friendly path into DevOps, Microsoft Learn is definitely worth exploring.`
+  },
   {
     id: "prometheus-grafana-challenges",
     title: "Overcoming Connection Hurdles in Prometheus & Grafana Integration",
@@ -303,6 +344,27 @@ We are designing DevEx-IDP as a fast, clean portal that coordinates third-party 
 - **Git Orchestration**: Instantly provisions a repository using custom GitHub API wrappers.
 - **Project Tracking Integration**: Triggers automated Jira workspace creation with standardized Kanban boards.
 - **Environment Spin-up**: Provides instant local config downloads to get developers from zero to code in 60 seconds.`
+  },
+  {
+    id: "loss-of-last-3-months",
+    title: "The Loss of Last 3 Months",
+    excerpt: "From mid-July to the end of October, I had nothing to show except time lost and sleep. I am back on track now, and the game is on again.",
+    date: "October 31, 2026",
+    readTime: "4 min read",
+    tags: ["Life", "Reflection", "Work", "Reset"],
+    content: `# The Loss of Last 3 Months
+
+From mid-July to the end of October, I had almost nothing. Not a meaningful streak, not a clear routine, not much work, and not much focus. I was mostly lying down and sleeping. That is the honest version.
+
+It was not a dramatic collapse or some visible failure. It was just a quiet period where my energy, intention, and discipline dropped out at the same time. Days passed without much structure. I was not producing anything useful, and I was not moving in any direction that mattered.
+
+There were no big breakthroughs during that time. No extra learning, no project depth, no sharp momentum. Just a long stretch of inactivity that I cannot pretend was anything else.
+
+The part that matters now is that I am back in motion. Not in a perfect state, not fully recovered, but enough to move again.
+
+The gap is clear. The time was lost. The work was not done. But the important part is that the state changed. I am back on track. I am working again. I am building again.
+
+THE GAME IS ON AGAIN.`
   },
   {
     id: "auto-scroll-debugging-fix",

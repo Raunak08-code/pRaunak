@@ -29,50 +29,42 @@ export const resumeData: ResumeData = {
     }
   ],
   skills: [
-  {
-    category: "Programming Languages",
-    skills: [
-      { name: "Python" },
-      { name: "Go" },
-      { name: "C++" },
-    ],
-  },
-  {
-    category: "Cloud & DevOps",
-    skills: [
-      { name: "AWS EC2" },
-      { name: "AWS S3" },
-      { name: "Docker" },
-      { name: "Docker Compose" },
-      { name: "Kubernetes" },
-      { name: "Terraform" },
-      { name: "GitHub Actions" },
-      { name: "CI/CD" },
-    ],
-  },
-  {
-    category: "Monitoring & Observability",
-    skills: [
-      { name: "Prometheus" },
-      { name: "Grafana" },
-      { name: "Alertmanager" },
-      { name: "Nginx" },
-      { name: "Logging" },
-    ],
-  },
-  {
-    category: "Systems & Backend",
-    skills: [
-      { name: "Linux" },
-      { name: "Git & GitHub" },
-      { name: "PostgreSQL" },
-      { name: "FastAPI" },
-      { name: "REST APIs" },
-      { name: "Computer Networks" },
-      { name: "Operating Systems" },
-    ],
-  },
-],
+    {
+      category: "Programming & Scripting",
+      skills: [{ name: "Python" }, { name: "C++" }],
+    },
+    {
+      category: "Cloud & DevOps",
+      skills: [
+        { name: "Docker" },
+        { name: "Docker Compose" },
+        { name: "Kubernetes" },
+        { name: "CI/CD" },
+      ],
+    },
+    {
+      category: "Monitoring & Reliability",
+      skills: [
+        { name: "Prometheus" },
+        { name: "Alertmanager" },
+        { name: "Grafana" },
+        { name: "Nginx" },
+        { name: "Logging" },
+        { name: "Observability" },
+      ],
+    },
+    {
+      category: "Systems & Tools",
+      skills: [
+        { name: "Linux" },
+        { name: "Git" },
+        { name: "Operating Systems" },
+        { name: "Computer Networks" },
+        { name: "Databases" },
+        { name: "FastAPI Swagger" },
+      ],
+    },
+  ],
   projects: [
     {
       id: "glassbox",

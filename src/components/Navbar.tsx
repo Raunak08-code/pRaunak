@@ -2,16 +2,16 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 
-type Page = "about" | "edu-skill" | "project" | "blogs-extra" | "contact";
+type Page = "about" | "education" | "projects" | "blogs" | "contact";
 
 interface NavbarProps {
   activePage: Page;
 }
 
 const navItems: { id: Page; label: string; href: string }[] = [
-  { id: "edu-skill", label: "Edu-Skill", href: "#education" },
-  { id: "project", label: "Work", href: "#projects" },
-  { id: "blogs-extra", label: "Blog", href: "#blogs" },
+  { id: "education", label: "Edu-Skill", href: "#education" },
+  { id: "projects", label: "Work", href: "#projects" },
+  { id: "blogs", label: "Blog", href: "#blogs" },
 ];
 
 export default function Navbar({ activePage }: NavbarProps) {
@@ -22,11 +22,11 @@ export default function Navbar({ activePage }: NavbarProps) {
       <div className="site-nav-inner grid h-16 grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 lg:px-10">
         <a
           href="#landing"
-          className="flex min-w-0 items-center gap-2.5 justify-self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--dusty-teal)]"
+          className="flex min-w-0 items-center gap-2.5 justify-self-start rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
           aria-label="Raunak Pandey home"
         >
           <span className="site-nav-logo" aria-hidden="true">R</span>
-          <span className="whitespace-nowrap font-sans text-sm font-bold tracking-tight text-[var(--cloud-white)] sm:text-lg">
+          <span className="whitespace-nowrap font-sans text-sm font-bold tracking-tight text-[var(--text)] sm:text-lg">
             Raunak
           </span>
         </a>
@@ -38,10 +38,10 @@ export default function Navbar({ activePage }: NavbarProps) {
                 key={item.id}
                 href={item.href}
                 aria-current={activePage === item.id ? "page" : undefined}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dusty-teal)] ${
+                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                   activePage === item.id
-                    ? "bg-[var(--cobalt)] text-white"
-                    : "text-[var(--cloud-white)] hover:bg-blue-50 hover:text-[var(--cobalt)]"
+                    ? "bg-[var(--accent)] text-white"
+                    : "text-[var(--text)] hover:bg-blue-50 hover:text-[var(--accent)]"
                 }`}
               >
                 {item.label}
@@ -52,7 +52,7 @@ export default function Navbar({ activePage }: NavbarProps) {
           <button
             type="button"
             onClick={() => setIsOpen((open) => !open)}
-            className="cursor-pointer rounded-full border border-[var(--border-soft)] bg-white/70 p-2.5 text-[var(--cloud-white)] shadow-sm backdrop-blur-md transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dusty-teal)] md:hidden"
+            className="cursor-pointer rounded-full border border-[var(--border-soft)] bg-white/70 p-2.5 text-[var(--text)] shadow-sm backdrop-blur-md transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] md:hidden"
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
           >
@@ -70,7 +70,7 @@ export default function Navbar({ activePage }: NavbarProps) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="absolute right-4 top-[calc(100%+0.5rem)] w-56 rounded-2xl border border-[var(--border-soft)] bg-white/95 p-2 text-[var(--cloud-white)] shadow-lg backdrop-blur-xl md:hidden"
+            className="absolute right-4 top-[calc(100%+0.5rem)] w-56 rounded-2xl border border-[var(--border-soft)] bg-white/95 p-2 text-[var(--text)] shadow-lg backdrop-blur-xl md:hidden"
           >
             <div className="space-y-1">
               {navItems.map((item) => (
@@ -79,10 +79,10 @@ export default function Navbar({ activePage }: NavbarProps) {
                   href={item.href}
                   onClick={() => setIsOpen(false)}
                   aria-current={activePage === item.id ? "page" : undefined}
-                  className={`block rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dusty-teal)] ${
+                  className={`block rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                     activePage === item.id
-                      ? "bg-blue-50 text-[var(--cobalt)]"
-                      : "text-[var(--cloud-white)] hover:bg-blue-50"
+                      ? "bg-blue-50 text-[var(--accent)]"
+                      : "text-[var(--text)] hover:bg-blue-50"
                   }`}
                 >
                   {item.label}

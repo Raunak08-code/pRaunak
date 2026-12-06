@@ -153,7 +153,7 @@ function ProjectDetail({ project }: { project: ProjectItem }) {
   return (
     <section className="project-detail-page">
       <div className="project-detail-shell">
-        <a href="#/project" className="project-back-link">
+        <a href="#projects" className="project-back-link">
           <ArrowLeft aria-hidden="true" />
           Back to My Work
         </a>
@@ -266,7 +266,7 @@ function PortfolioDeliveryCaseStudy({ project }: { project: ProjectItem }) {
   return (
     <article className="project-detail-page portfolio-case-study">
       <div className="project-detail-shell portfolio-case-shell">
-        <a href="#/project" className="project-back-link">
+        <a href="#projects" className="project-back-link">
           <ArrowLeft aria-hidden="true" /> Back to My Work
         </a>
 
@@ -503,7 +503,7 @@ function GlassBoxCaseStudy({ project }: { project: ProjectItem }) {
   return (
     <article className="project-detail-page glassbox-case-study">
       <div className="project-detail-shell glassbox-shell">
-        <a href="#/project" className="project-back-link">
+        <a href="#projects" className="project-back-link">
           <ArrowLeft aria-hidden="true" /> Back to My Work
         </a>
 
@@ -709,7 +709,7 @@ function CorvinaCaseStudy({ project }: { project: ProjectItem }) {
   return (
     <article className="project-detail-page corvina-case-study">
       <div className="project-detail-shell corvina-shell">
-        <a href="#/project" className="project-back-link">
+        <a href="#projects" className="project-back-link">
           <ArrowLeft aria-hidden="true" /> Back to My Work
         </a>
 

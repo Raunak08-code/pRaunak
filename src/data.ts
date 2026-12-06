@@ -1,7 +1,6 @@
 import { ResumeData, BlogPost } from "./types";
 
 export const resumeData: ResumeData = {
-  name: "Raunak Pandey",
   phone: "+91 8303609789",
   email: "panditraunak.143@gmail.com",
   linkedin: "https://www.linkedin.com/in/raunak-pandey-1801202a0/",
@@ -351,36 +350,6 @@ The world has millions of trained notebooks, but very few engineers who know how
 
 ## 2. Platform Engineering is the Real Core
 Without stable cloud infrastructures, automated continuous checks (CI/CD), and reliable alerts, even the smartest AI models are unusable. Choosing DevOps allows me to apply system automation to the cutting edge of AI deployment.`
-  },
-  {
-    id: "next-steps-devex-idp",
-    title: "What I Plan to Do Next: Introducing DevEx-IDP",
-    excerpt: "Discover my plans for a self-hosted Internal Developer Platform that automates complete environment setups, repository creation, and Jira tracking.",
-    date: "June 18, 2026",
-    readTime: "8 min read",
-    tags: ["IDP", "DevEx", "Automation", "Architecture"],
-    content: `# What I Plan to Do Next: Introducing DevEx-IDP
-
-I am thrilled to announce my next major technical project: **DevEx-IDP**, an ambitious, automated Internal Developer Platform engineered to solve developer environment friction.
-
----
-
-## 1. Defining the DevEx-IDP Goal
-Starting a new software project is often bogged down by manual configuration steps. Developers spend hours or days:
-1. Creating a fresh remote Git repository.
-2. Setting up Jira boards and tracking boards manually.
-3. Writing a boilerplated Dockerfile, Compose file, and CI workflow.
-4. Setting up local databases with specific passwords.
-
-**DevEx-IDP** eliminates this entirely via absolute automation.
-
-## 2. Architecture & Core Pipelines
-We are designing DevEx-IDP as a fast, clean portal that coordinates third-party APIs:
-
-- **Template Blueprints**: Automatically generates configured \`Dockerfile\`, \`docker-compose.yml\`, and standard GitHub Actions templates customized to selected tech stacks (Node, Python, or Go).
-- **Git Orchestration**: Instantly provisions a repository using custom GitHub API wrappers.
-- **Project Tracking Integration**: Triggers automated Jira workspace creation with standardized Kanban boards.
-- **Environment Spin-up**: Provides instant local config downloads to get developers from zero to code in 60 seconds.`
   },
   {
     id: "loss-of-last-3-months",

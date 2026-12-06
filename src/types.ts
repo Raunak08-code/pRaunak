@@ -50,7 +50,6 @@ export interface BlogPost {
 }
 
 export interface ResumeData {
-  name: string;
   phone: string;
   email: string;
   linkedin: string;

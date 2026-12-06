@@ -9,63 +9,39 @@ import Navbar from "./components/Navbar";
 import Projects, { PROJECT_RETURN_SCROLL_KEY } from "./components/Projects";
 import { resumeData } from "./data";
 
-type SectionPage = "about" | "edu-skill" | "project" | "blogs-extra" | "contact";
+type SectionPage = "about" | "education" | "projects" | "blogs" | "contact";
 type Page = "home" | "portfolio" | "resume" | `project/${string}`;
 
 const resumePdfPath = "/docs/RAUNAK_PANDEY-DEVOPS_ENGINEER.pdf";
 
+const SECTION_IDS: SectionPage[] = ["about", "education", "projects", "blogs", "contact"];
+const SECTION_HASHES = ["landing", ...SECTION_IDS];
+
+const getHash = () => window.location.hash.replace(/^#\/?/, "");
+
 const getPageFromHash = (): Page => {
-  const hash = window.location.hash;
-  const page = hash.replace(/^#\/?/, "");
-  if (page.startsWith("project/")) {
-    const projectId = page.slice("project/".length);
+  const hash = getHash();
+  if (hash.startsWith("project/")) {
+    const projectId = hash.slice("project/".length);
     if (resumeData.projects.some((project) => project.id === projectId)) {
       return `project/${projectId}`;
     }
     return "portfolio";
   }
 
-  if (page === "resume") return "resume";
-
-  return [
-    "",
-    "landing",
-    "about",
-    "edu-skill",
-    "education",
-    "skills",
-    "project",
-    "projects",
-    "blogs-extra",
-    "blogs",
-    "contact",
-  ].includes(page)
-    ? page
-      ? "portfolio"
-      : "home"
-    : "home";
+  if (hash === "resume") return "resume";
+  if (SECTION_HASHES.includes(hash)) return "portfolio";
+  return "home";
 };
 
 const getSectionPageFromHash = (): SectionPage => {
-  const page = window.location.hash.replace(/^#\/?/, "");
-  if (page === "edu-skill" || page === "education" || page === "skills") {
-    return "edu-skill";
-  }
-  if (page === "project" || page === "projects") return "project";
-  if (page === "blogs-extra" || page === "blogs") return "blogs-extra";
-  if (page === "contact") return "contact";
-  return "about";
+  const hash = getHash();
+  return SECTION_IDS.includes(hash as SectionPage) ? (hash as SectionPage) : "about";
 };
 
 const getSectionTargetFromHash = (): string | null => {
-  const page = window.location.hash.replace(/^#\/?/, "");
-  if (page === "landing") return "landing";
-  if (page === "about") return "about";
-  if (["edu-skill", "education", "skills"].includes(page)) return "education";
-  if (["project", "projects"].includes(page)) return "projects";
-  if (["blogs-extra", "blogs"].includes(page)) return "blogs";
-  if (page === "contact") return "contact";
-  return null;
+  const hash = getHash();
+  return SECTION_HASHES.includes(hash) ? hash : null;
 };
 
 function LandingPage() {
@@ -162,10 +138,6 @@ function SiteFooter() {
   );
 }
 
-function BlogsPage() {
-  return <Blogs />;
-}
-
 export default function App() {
   const [page, setPage] = useState<Page>(getPageFromHash);
   const [activeSection, setActiveSection] = useState<SectionPage>(
@@ -189,10 +161,10 @@ export default function App() {
 
   useLayoutEffect(() => {
     if (page !== "portfolio") return;
-    const hash = window.location.hash.replace(/^#\/?/, "");
+    const hash = getHash();
     const returnScroll = sessionStorage.getItem(PROJECT_RETURN_SCROLL_KEY);
     if (
-      (hash === "project" || hash === "projects") &&
+      hash === "projects" &&
       returnScroll !== null
     ) {
       document
@@ -209,13 +181,7 @@ export default function App() {
   useEffect(() => {
     if (page.startsWith("project/")) return;
 
-    const sections = [
-      { id: "about", page: "about" },
-      { id: "education", page: "edu-skill" },
-      { id: "projects", page: "project" },
-      { id: "blogs", page: "blogs-extra" },
-      { id: "contact", page: "contact" },
-    ] as const;
+    const sections = SECTION_IDS;
     const scrollContainer = document.getElementById("app-content");
     const observer = new IntersectionObserver(
       (entries) => {
@@ -223,7 +189,7 @@ export default function App() {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         const currentSection = visibleSections[0]?.target.id;
-        const activePage = sections.find(({ id }) => id === currentSection)?.page;
+        const activePage = sections.find((id) => id === currentSection);
         if (activePage) setActiveSection(activePage);
       },
       {
@@ -233,7 +199,7 @@ export default function App() {
       },
     );
 
-    sections.forEach(({ id }) => {
+    sections.forEach((id) => {
       const section = document.getElementById(id);
       if (section) observer.observe(section);
     });
@@ -243,8 +209,8 @@ export default function App() {
 
   if (page.startsWith("project/")) {
     return (
-      <div className="ink-indigo min-h-screen bg-[var(--ink-black)] text-[var(--cloud-white)]">
-        <Navbar activePage="project" />
+      <div className="app-shell min-h-screen bg-[var(--bg)] text-[var(--text)]">
+        <Navbar activePage="projects" />
         <main id="app-content" className="app-content">
           <Projects projectId={page.slice("project/".length)} />
         </main>
@@ -255,7 +221,7 @@ export default function App() {
 
   if (page === "resume") {
     return (
-      <div className="ink-indigo min-h-screen bg-[var(--ink-black)] text-[var(--cloud-white)]">
+      <div className="app-shell min-h-screen bg-[var(--bg)] text-[var(--text)]">
         <Navbar activePage={activeSection} />
         <main id="app-content" className="app-content">
           <ResumePage />
@@ -266,14 +232,14 @@ export default function App() {
   }
 
   return (
-    <div className="ink-indigo min-h-screen bg-[var(--ink-black)] text-[var(--cloud-white)] selection:bg-[var(--midnight-indigo)] selection:text-[var(--cloud-white)]">
+    <div className="app-shell min-h-screen bg-[var(--bg)] text-[var(--text)] selection:bg-[var(--accent-strong)] selection:text-[var(--text)]">
       <Navbar activePage={activeSection} />
       <main id="app-content" className="app-content">
         <LandingPage />
         <About />
         <Education />
         <Projects />
-        <BlogsPage />
+        <Blogs />
         <Contact />
         <SiteFooter />
       </main>

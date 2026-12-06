@@ -3,10 +3,10 @@ import Skills from "./Skills";
 
 export default function Education() {
   return (
-    <section id="education" className="edu-skill-page">
-      <div className="edu-skill-layout">
+    <section id="education" className="education-page">
+      <div className="education-layout">
         <div className="education-column">
-          <p className="edu-skill-kicker">Academic background</p>
+          <p className="education-kicker">Academic background</p>
           <h2>EDUCATION</h2>
           <div className="education-orbit">
             {resumeData.education.map((education, index) => (

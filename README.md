@@ -37,7 +37,7 @@ The project also documents running the container on AWS EC2 and routing public H
 - **NorthStar (in development):** a DevOps analytics platform intended to bring development activity, build history, deployment metrics, and engineering delivery insights together.
 - **DARR STUDIOS (in development):** an independent game development studio project.
 
-The skills section also lists tools and areas I am learning, including Kubernetes, Terraform, CI/CD, AWS services, Prometheus, and Grafana. These are presented as skills and learning areas, not claims that each is deployed in production.
+The skills section also lists tools and areas I am learning, including Kubernetes, CI/CD, Prometheus, Grafana, and Nginx. These are presented as skills and learning areas, not claims that each is deployed in production.
 
 ## Technology
 
@@ -75,7 +75,7 @@ docker build -t raunak-devops-portfolio .
 docker run --rm -p 3000:3000 raunak-devops-portfolio
 ```
 
-The current Docker image builds the site and starts the Vite server on port 3000.
+The Docker image builds the site in a Node stage and serves the static files with Nginx on port 3000.
 
 ## CI and Image Publishing
 
@@ -114,7 +114,8 @@ The image-publishing workflow expects `DOCKER_USERNAME` and `DOCKER_TOKEN` in th
 │   ├── App.tsx              # Landing, section navigation, and footer
 │   ├── data.ts              # Portfolio, project, contact, and blog content
 │   └── index.css            # Global and responsive styles
-├── Dockerfile
+├── Dockerfile                # Multi-stage static build and Nginx runtime
+├── nginx.conf                # Nginx static serving and SPA routing
 └── README.md
 ```
 

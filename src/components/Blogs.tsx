@@ -5,7 +5,6 @@ import {
   ArrowRight,
   BookMarked,
   Calendar,
-  Code,
   Minus,
   Plus,
   X,

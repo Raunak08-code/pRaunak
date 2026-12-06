@@ -75,7 +75,7 @@ export default function About() {
     if (!activePanel) return;
     const closeForSectionNavigation = () => {
       const destination = window.location.hash.replace(/^#\/?/, "");
-      if (["about", "learning", "road-ahead"].includes(destination)) return;
+      if (destination === "about") return;
       restoreAboutScroll.current = false;
       setActivePanel(null);
     };

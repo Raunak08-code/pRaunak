@@ -59,7 +59,7 @@ export default function Skills() {
 
   return (
     <section id="skills" className="skills-column min-w-0 w-full">
-      <p className="edu-skill-kicker">Tools &amp; technologies</p>
+      <p className="education-kicker">Tools &amp; technologies</p>
       <h2>SKILLS</h2>
 
       <div className="mb-5 flex min-w-0 flex-col gap-3 sm:mb-6">

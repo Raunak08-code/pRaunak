@@ -40,7 +40,7 @@ const offerings = [
 ];
 
 const actionItems = [
-  ["learning", "Currently Learning"],
+  ["learning", "Microsoft Learn"],
   ["road-ahead", "Road Ahead"],
   ["certifications", "Certifications & Activities"],
   ["contact", "Get in Touch"],
@@ -95,7 +95,7 @@ export default function About() {
 
   if (activePanel) {
     const panelTitles = {
-      learning: "Currently Learning",
+      learning: "Microsoft Learn",
       "road-ahead": "Road Ahead",
       certifications: "Certifications and Activities",
     } as const;

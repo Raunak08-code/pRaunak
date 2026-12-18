@@ -168,6 +168,66 @@ export const resumeData: ResumeData = {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: "when-opportunities-disappear",
+    title: "When Opportunities Disappear, The Fight Doesn't.",
+    excerpt: "A personal reflection on campus placements, disappearing opportunities, uncertainty, and the decision to keep moving forward.",
+    readTime: "7 min read",
+    tags: ["Life", "Career", "Campus Placements", "Reflection"],
+    content: `# When Opportunities Disappear, The Fight Doesn't.
+
+*A personal reflection on campus placements, disappearing opportunities, uncertainty, and the decision to keep moving forward.*
+
+I entered my final year of engineering with a picture in my head of how the next few months might go. Companies would come to campus, I would get a chance to show what I had learned, and eventually one of those opportunities would become the start of my career.
+
+That picture was never a guarantee. I knew that in theory. It feels different when the opportunities you expected start to look less certain in real life.
+
+## The expectations I carried
+
+Like many engineering students, I expected established technology companies, product companies, and other major recruiters to be part of the campus placement season. I imagined that if I kept learning and prepared properly, campus recruitment would give me a fairly clear first step into professional life.
+
+I wasn't expecting everything to be easy. I knew there would be tests, interviews, and competition. Still, I thought there would be more chances to take part in that process than there have been. I had pictured a route. I hadn't really prepared for how it would feel when that route narrowed.
+
+## When the list gets shorter
+
+As placement drives happen, the number and range of opportunities in front of us can feel smaller than expected. Some of the larger technology companies I imagined recruiting on campus simply aren't among the opportunities available to me. The drives that do happen matter, but it is hard not to notice the difference between what students hope will be available and what actually is.
+
+The uncertainty is its own weight. I don't know which companies will come next, what roles will be open, or when the next real chance will appear. I can prepare for an assessment or an interview, but I can't plan around an opportunity that may not arrive.
+
+Being technically prepared matters, but it doesn't guarantee a placement. There are factors outside my control: which recruiters visit, what roles they need, and how many openings exist. Accepting that has been difficult. It means I can't explain the outcome with a simple story like “work hard and the offer will follow.”
+
+## The pressure nobody talks about enough
+
+One of the hardest parts is watching classmates receive offers while I'm still looking. I'm happy for them. Their hard work and their moment belong to them. At the same time, it is natural to compare timelines and wonder what I'm doing wrong. I have to remind myself that someone else's offer is not a verdict on my ability, even when it feels like everyone is moving ahead at once.
+
+There is pressure from home, too. My family wants me to build a good future, and I feel the responsibility behind that hope. I think about the cost of continuing to study, the need to become financially independent, and what it means to graduate without an offer in hand. Those thoughts don't disappear just because I have another task to finish.
+
+The repeated cycle can be tiring: prepare, apply, take an assessment, wait, and start again. Waiting is difficult because there isn't always anything useful to do with it. Some days it feels as though time is running faster than I am. On other days, I can focus on the next thing in front of me. Both kinds of days are part of this process.
+
+I'm not sharing this to make anyone feel sorry for me, or to suggest that other students should feel bad about doing well. I'm trying to be honest about a side of placements that can be hard to say out loud: it is possible to be trying and still be uncertain about what comes next.
+
+## What I can keep working on
+
+I can't decide which companies visit campus. I can decide how I use the time I have, and I don't want this situation to define the limit of what I can become. My direction is DevOps and Cloud Infrastructure, so I'm continuing to build a foundation in Linux, Docker, Kubernetes, and cloud technologies. I'm learning about CI/CD pipelines and GitHub Actions, and I keep exploring monitoring and observability.
+
+I'm also trying to make that learning practical. GlassBox is my observability and monitoring project. CORVINA is a FastAPI-based automation project. Building them has given me a place to work through infrastructure, deployment, and reliability questions instead of only reading about them. I continue to improve my resume and prepare for technical interviews, too.
+
+These aren't activities I want to list just to make a resume look fuller. I want to become more capable of taking responsibility for real engineering work. A project won't guarantee me a job, and learning a tool doesn't make me an expert. But the process helps me understand more, gives me something concrete to discuss, and shows me where I still need to improve.
+
+## Looking beyond one route
+
+I'm applying off campus and looking for internship opportunities. I'm also keeping an eye on campus drives that are still available, across both service-based and product-based companies. Assessments and interviews are part of that search, and I keep preparing for the next one while I apply.
+
+I don't want to wait for one particular company or one campus drive to decide my career. I can't control how many doors are open at any given moment, but I can keep looking for them and try to be ready when one opens. That doesn't make the uncertainty disappear. It gives me something useful to do inside it.
+
+## Still preparing, still moving
+
+I haven't figured everything out. I'm still searching, learning, preparing, and trying to find the right opportunity. I don't know which one will eventually open the door, or whether my career will begin in the way I once pictured it.
+
+Not being placed today doesn't mean I can't become a good engineer tomorrow. It also doesn't make this easy. I still feel the pressure, and I still have days when the uncertainty is hard to sit with. But stopping would leave me with fewer possibilities, not more.
+
+Maybe I won't get the opportunity I originally expected. Maybe the path ahead will look different from the one I imagined when I entered college. I'm still here, preparing for the next interview, applying for the next opportunity, learning something new, and building projects that help me grow into a better engineer. I don't have an offer letter today. I still have work to do, and I'm not done yet.`
+  },
+  {
     id: "microsoft-learn-devops-journey",
     title: "My DevOps Learning Journey with Microsoft Learn",
     excerpt: "How Microsoft Learn helped me build a strong foundation in DevOps through practical, hands-on learning and guided modules.",

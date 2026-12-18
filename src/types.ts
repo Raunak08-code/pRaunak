@@ -44,7 +44,7 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   content: string;
-  date: string;
+  date?: string;
   readTime: string;
   tags: string[];
 }

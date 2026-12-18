@@ -98,10 +98,10 @@ function BlogCard({
       className={`blog-card${minimized ? " is-minimized" : ""}`}
     >
       <header className="blog-card-header">
-        <div className="blog-card-date">
+        {post.date && <div className="blog-card-date">
           <Calendar aria-hidden="true" />
           <time>{post.date}</time>
-        </div>
+        </div>}
         <button
           type="button"
           className="blog-minimize"
@@ -132,9 +132,11 @@ export default function Blogs() {
   const previousScrollTop = useRef(0);
   const hasOpenedPost = useRef(false);
 
-  const sortedBlogPosts = [...blogPosts].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-  );
+  const sortedBlogPosts = [...blogPosts].sort((a, b) => {
+    if (!a.date) return b.date ? -1 : 0;
+    if (!b.date) return 1;
+    return new Date(b.date).getTime() - new Date(a.date).getTime();
+  });
 
   const openPost = (post: BlogPost) => {
     previousScrollTop.current =
@@ -217,8 +219,10 @@ export default function Blogs() {
 
               <article className="blog-article">
                 <div className="blog-article-meta">
-                  <Calendar aria-hidden="true" />
-                  <time>{selectedPost.date}</time>
+                  {selectedPost.date && <>
+                    <Calendar aria-hidden="true" />
+                    <time>{selectedPost.date}</time>
+                  </>}
                   <span>{selectedPost.readTime}</span>
                 </div>
                 <h1 id="blog-detail-title">{selectedPost.title}</h1>

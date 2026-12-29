@@ -26,17 +26,27 @@ export interface ProjectItem {
 
 export interface LearningModule {
   title: string;
-  status: string;
   description: string;
   link: string;
+  completed: boolean;
+}
+
+export interface LearningPath {
+  id: "devops" | "cloud";
+  title: string;
+  shortTitle: string;
+  url: string;
+  summary: string;
+  level?: string;
+  duration?: string;
+  modules: LearningModule[];
 }
 
 export interface LearningProgress {
   platform: string;
   username: string;
   level: string;
-  completedModules: number;
-  modules: LearningModule[];
+  paths: LearningPath[];
 }
 
 export interface BlogPost {

@@ -1,0 +1,600 @@
+.project-detail-page[data-project] {
+  --case-highlight: var(--sky-100);
+  --case-card-gap: 14px;
+  --case-section-gap: clamp(18px, 3vw, 28px);
+  --case-padding: clamp(18px, 4vw, 38px);
+  padding-top: clamp(94px, 11vw, 118px);
+  overflow-wrap: anywhere;
+}
+
+.project-detail-page[data-project="glassbox"] { --case-highlight: #a8ead4; }
+.project-detail-page[data-project="my-portfolio"] { --case-highlight: #ffe0a2; }
+.project-detail-page:is([data-project="corvina"], [data-project="darr-studios"]) { --case-highlight: #e3d7ff; }
+
+.project-back-link,
+.project-detail-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 9px 15px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--fg);
+  background: var(--bg-raised);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.project-back-link {
+  margin-bottom: 16px;
+}
+
+.project-back-link:hover,
+.project-detail-links a:hover {
+  background: var(--sun);
+  color: var(--sky-800);
+}
+
+.project-detail-page :is(a, button):focus-visible {
+  outline: 2px solid var(--brand-strong);
+  outline-offset: 3px;
+}
+
+.project-hero :is(a, button):focus-visible {
+  outline-color: var(--sun);
+}
+
+.project-detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.project-detail-links svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.project-hero,
+.project-closing {
+  padding: clamp(22px, 5vw, 54px);
+  border: 1px solid var(--glass-border);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--case-highlight) 23%, transparent), transparent 60%),
+    linear-gradient(135deg, var(--hero-mid), var(--hero-to));
+  color: var(--cream);
+  box-shadow: var(--shadow-soft);
+}
+
+.project-hero :is(.project-detail-kicker, h1, p),
+.project-closing p {
+  max-width: 76ch;
+}
+
+.project-detail-kicker,
+.project-section-heading > p,
+.project-closing > p:first-child,
+.glassbox-branch-label {
+  margin: 0 0 8px;
+  font: 600 0.72rem/1.5 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.project-detail-kicker,
+.project-closing > p:first-child {
+  color: var(--case-highlight);
+}
+
+.project-hero h1,
+.project-section h2,
+.project-section h3,
+.project-closing h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.project-hero h1 {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+}
+
+.project-detail-tagline {
+  margin: 12px 0 14px;
+  color: var(--case-highlight);
+  font-size: clamp(1.08rem, 2.4vw, 1.42rem);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.project-hero__description,
+.project-closing > p {
+  margin: 10px 0 0;
+  line-height: 1.64;
+}
+
+.project-detail-shell > :is(.project-section, .project-detail-grid, .project-closing) {
+  margin-top: var(--case-section-gap);
+}
+
+.project-section {
+  min-width: 0;
+  padding: var(--case-padding);
+  border: 1px solid var(--border-soft);
+  border-radius: 22px;
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-soft);
+}
+
+.project-section h2,
+.project-closing h2 {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+
+.project-section h3 {
+  font-size: 1.16rem;
+}
+
+.project-section p {
+  margin: 8px 0 0;
+  color: var(--fg-muted);
+  line-height: 1.64;
+}
+
+.project-section-heading {
+  margin-bottom: 16px;
+}
+
+.project-section-heading > p {
+  margin: 0 0 6px;
+  color: var(--brand-strong);
+}
+
+.project-section :is(.portfolio-section-intro, .glassbox-section-intro, .corvina-section-intro) {
+  max-width: 75ch;
+  margin: 0 0 16px;
+}
+
+.project-detail-grid,
+.portfolio-overview-grid,
+.glassbox-ideology {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--case-card-gap);
+}
+
+.project-section .project-overview-text,
+.project-section .portfolio-lead {
+  color: var(--fg);
+  font-size: 1.08rem;
+}
+
+.project-detail-notes {
+  margin-top: 16px;
+  padding-left: 14px;
+  border-left: 2px solid var(--brand-strong);
+}
+
+.project-section .project-resource-title {
+  margin-top: 22px;
+}
+
+.project-status {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--case-highlight);
+  color: var(--sky-800);
+  font: 700 0.74rem var(--font-mono);
+}
+
+.project-stack-list,
+.project-categories,
+.portfolio-case-statuses,
+.corvina-summary-meta,
+.portfolio-technology-list header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 12px 0;
+  list-style: none;
+}
+
+.project-categories span,
+.portfolio-case-statuses span,
+.corvina-summary-meta span,
+.project-stack-list li,
+.portfolio-technology-list header li,
+.portfolio-flow-state,
+.portfolio-lifecycle-title small,
+.portfolio-status-tag,
+.corvina-roadmap-phase,
+.portfolio-challenges article > span {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--brand-strong);
+  font: 600 0.72rem/1.4 var(--font-mono);
+}
+
+.project-categories span,
+.portfolio-case-statuses span,
+.corvina-summary-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--glass-border);
+  color: var(--cream);
+  background: var(--glass-bg);
+}
+
+.portfolio-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sky-100);
+}
+
+.portfolio-status-dot.is-implemented { background: #a8ead4; }
+.portfolio-status-dot.is-planned { background: var(--sun); }
+
+:is(
+  .portfolio-principles-grid, .portfolio-architecture-notes, .portfolio-challenges,
+  .portfolio-operations-grid, .portfolio-competencies, .glassbox-branches,
+  .glassbox-tech-grid, .glassbox-feature-grid, .corvina-philosophy-grid,
+  .corvina-tech-grid, .corvina-capabilities, .corvina-security-layout,
+  .corvina-considerations, .corvina-roadmap, .glassbox-gallery
+) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: var(--case-card-gap);
+  align-items: stretch;
+}
+
+:is(
+  .portfolio-principles-grid, .portfolio-architecture-notes, .portfolio-challenges,
+  .portfolio-operations-grid, .portfolio-competencies, .glassbox-branches,
+  .glassbox-tech-grid, .glassbox-feature-grid, .corvina-philosophy-grid,
+  .corvina-tech-grid, .corvina-capabilities, .corvina-security-layout,
+  .corvina-considerations, .corvina-roadmap
+) > article,
+:is(.portfolio-scope-note, .glassbox-principles, .portfolio-technology-list > article, .portfolio-architecture-flow > li, .glassbox-flow-card, .corvina-architecture-card) {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.project-section article > svg,
+.glassbox-flow-card > svg,
+.corvina-architecture-card > svg,
+.corvina-method-card > svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  margin-bottom: 9px;
+  color: var(--brand-strong);
+}
+
+.project-section :is(ul, ol):not([class]) {
+  padding-inline-start: 1.25em;
+  margin: 10px 0 0;
+  color: var(--fg-muted);
+  line-height: 1.6;
+  list-style: disc;
+}
+
+.project-section :is(ul, ol):not([class]) li + li,
+.glassbox-principles li + li {
+  margin-top: 6px;
+}
+
+.glassbox-principles {
+  padding-inline-start: 32px;
+  margin: 0;
+  list-style: disc;
+  color: var(--fg-muted);
+}
+
+.portfolio-challenges dl {
+  margin: 12px 0 0;
+}
+
+.portfolio-challenges h3,
+.portfolio-operations-grid ul,
+.corvina-roadmap h3 {
+  margin-top: 10px;
+}
+
+.portfolio-challenges dl > div + div {
+  margin-top: 10px;
+}
+
+.portfolio-challenges dt {
+  font-weight: 700;
+}
+
+.portfolio-challenges dd {
+  margin-inline-start: 0;
+  color: var(--fg-muted);
+}
+
+:where(.project-section) code {
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: var(--accent-tint);
+  color: var(--brand-strong);
+  font-size: 0.87em;
+}
+
+.portfolio-technology-list,
+.glassbox-decision-list,
+.corvina-decisions {
+  display: grid;
+  gap: 10px;
+}
+
+.portfolio-technology-list > article {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--case-card-gap);
+}
+
+:where(.portfolio-lifecycle, .glassbox-steps, .corvina-methodology, .corvina-workflow, .portfolio-roadmap, .glassbox-roadmap, .portfolio-architecture-flow) {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+:where(.portfolio-lifecycle, .glassbox-steps, .corvina-methodology, .corvina-workflow, .portfolio-roadmap, .glassbox-roadmap) > li,
+.glassbox-decision-list > article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  padding-block: 12px;
+}
+
+:where(.portfolio-lifecycle, .glassbox-steps, .corvina-methodology, .corvina-workflow, .portfolio-roadmap, .glassbox-roadmap) > li + li,
+.glassbox-decision-list > article + article,
+.corvina-decisions > article {
+  border-top: 1px solid var(--border-soft);
+}
+
+:where(.portfolio-lifecycle, .glassbox-decision-list) > :is(li, article) > span:first-child,
+:is(.glassbox-step-number, .corvina-method-number, .corvina-workflow-number, .portfolio-flow-number, .corvina-architecture-index, .portfolio-principle > span) {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent-tint);
+  color: var(--brand-strong);
+  font: 650 0.72rem var(--font-mono);
+}
+
+.portfolio-principle,
+.portfolio-lifecycle-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 8px;
+}
+
+:is(.portfolio-flow-state, .corvina-roadmap-phase, .portfolio-status-tag, .portfolio-challenges article > span) {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.glassbox-roadmap > li {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.glassbox-roadmap small {
+  color: var(--brand-strong);
+  font: 600 0.7rem var(--font-mono);
+}
+
+.portfolio-roadmap svg {
+  width: 17px;
+  height: 17px;
+  color: var(--brand-strong);
+}
+
+.glassbox-flow,
+.corvina-architecture,
+.portfolio-architecture-flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.corvina-architecture {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.glassbox-flow-step,
+.corvina-architecture-step,
+.portfolio-architecture-flow > li {
+  position: relative;
+  min-width: 0;
+}
+
+.glassbox-flow-card,
+.corvina-architecture-card {
+  height: 100%;
+}
+
+.portfolio-architecture-flow h3 {
+  margin-top: 8px;
+}
+
+:is(.glassbox-flow-arrow, .corvina-architecture-arrow, .portfolio-flow-arrow) {
+  position: absolute;
+  top: 50%;
+  right: -17px;
+  color: var(--brand-strong);
+  transform: translateY(-50%);
+}
+
+.corvina-architecture-index {
+  margin-bottom: 8px;
+}
+
+.portfolio-traffic-flow,
+.glassbox-branch-label {
+  margin: 16px 0;
+  color: var(--brand-strong);
+}
+
+.portfolio-traffic-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--accent-tint);
+  font: 600 0.78rem/1.5 var(--font-mono);
+}
+
+:is(.corvina-api-return, .corvina-ai-note, .corvina-implementation-note, .portfolio-implementation-note, .corvina-validation-note, .corvina-architecture-footnote) {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--brand-strong);
+  border-radius: 0 10px 10px 0;
+  background: var(--accent-tint);
+}
+
+.corvina-implementation-note {
+  border-color: var(--case-highlight);
+  background: var(--glass-bg);
+}
+
+.project-section .corvina-validation-note,
+:is(.corvina-api-return, .corvina-ai-note, .corvina-implementation-note, .portfolio-implementation-note) > p {
+  margin: 0;
+}
+
+.project-section .corvina-validation-note {
+  margin-top: 16px;
+}
+
+:is(.corvina-api-return, .corvina-ai-note, .corvina-implementation-note, .portfolio-implementation-note) > svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.corvina-decisions > :is(article, .corvina-decision-header) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: 12px;
+  padding-block: 10px;
+}
+
+.corvina-decisions p {
+  margin: 0;
+}
+
+.corvina-decision-header {
+  color: var(--brand-strong);
+  font: 600 0.75rem var(--font-mono);
+}
+
+.glassbox-reference-architecture,
+.glassbox-gallery-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.glassbox-reference-architecture {
+  margin-top: 16px;
+}
+
+.glassbox-reference-architecture img,
+.glassbox-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.glassbox-gallery img {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: var(--sky-800);
+}
+
+.glassbox-gallery-card a:focus-visible {
+  display: block;
+  outline-offset: -3px;
+}
+
+.glassbox-gallery-card figcaption,
+.glassbox-reference-architecture figcaption {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  color: var(--fg-muted);
+  font-size: 0.85rem;
+}
+
+.glassbox-gallery-card figcaption code {
+  justify-self: start;
+}
+
+.project-closing h2 {
+  max-width: 30ch;
+}
+
+@media (max-width: 950px) {
+  :is(.glassbox-flow, .corvina-architecture, .portfolio-architecture-flow) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  :is(.glassbox-flow-arrow, .corvina-architecture-arrow, .portfolio-flow-arrow) {
+    top: auto;
+    right: auto;
+    bottom: -22px;
+    left: 20px;
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 680px) {
+  :is(.project-detail-grid, .portfolio-overview-grid, .glassbox-ideology, .portfolio-technology-list > article, .corvina-decisions > article) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .corvina-decisions .corvina-decision-header {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .glassbox-roadmap > li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .glassbox-roadmap small {
+    grid-column: 2;
+  }
+}

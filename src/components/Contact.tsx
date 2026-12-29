@@ -1,85 +1,83 @@
-import { Github, Instagram, Linkedin, MailOpen, PhoneCall } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Copy, Github, Instagram, Linkedin, MailOpen, PhoneCall } from "lucide-react";
 import { resumeData } from "../data";
-
-const contactMethods: {
-  label: string;
-  value: string;
-  href: string;
-  icon: typeof PhoneCall;
-  openInNewTab?: boolean;
-}[] = [
-  {
-    label: "Phone",
-    value: resumeData.phone,
-    href: `tel:${resumeData.phone.replace(/[^0-9+]/g, "")}`,
-    icon: PhoneCall,
-  },
-  {
-    label: "Email",
-    value: resumeData.email,
-    href: `mailto:${resumeData.email}`,
-    icon: MailOpen,
-    openInNewTab: true,
-  },
-  {
-    label: "Instagram",
-    value: "Instagram profile",
-    href: resumeData.instagram,
-    icon: Instagram,
-    openInNewTab: true,
-  },
-  {
-    label: "LinkedIn",
-    value: "LinkedIn profile",
-    href: resumeData.linkedin,
-    icon: Linkedin,
-    openInNewTab: true,
-  },
-  {
-    label: "GitHub",
-    value: "GitHub profile",
-    href: resumeData.github,
-    icon: Github,
-    openInNewTab: true,
-  },
-].filter((method) => method.href !== undefined);
+import { audioEngine } from "../lib/audio";
 
 export default function Contact() {
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const resetTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(resumeData.email);
+      window.clearTimeout(resetTimer.current);
+      setCopyStatus("copied");
+      audioEngine.playSfx("bubble-pop");
+      resetTimer.current = window.setTimeout(() => setCopyStatus("idle"), 2200);
+    } catch {
+      window.clearTimeout(resetTimer.current);
+      setCopyStatus("failed");
+    }
+  };
+
   return (
-    <section
-      id="contact"
-      className="connect-page"
-    >
-      <div className="connect-shell">
-        <p className="connect-kicker">Let’s work together</p>
-        <h1>Connect</h1>
+    <section id="contact" className="contact-scene">
+      <p className="chapter-kicker">Let&apos;s talk</p>
+      <h2>
+        Let&apos;s build the
+        <br />
+        next thing.
+      </h2>
+      <span className="contact-hand">I read every message myself ↗</span>
 
-        <div className="connect-copy">
-          <p>Good ideas, bad ideas, everything is welcome.</p>
-          <p>Let’s engineer outstanding software together.</p>
-        </div>
+      <div className="contact-ctas">
+        <a
+          href={`mailto:${resumeData.email}`}
+          className="roll-btn roll-btn--primary"
+          onClick={() => audioEngine.playSfx("whoosh")}
+        >
+          <MailOpen size={17} aria-hidden="true" />
+          <span className="roll-btn__label"><span>Send an email</span></span>
+        </a>
 
-        <div className="connect-methods">
-          {contactMethods.map(({ label, value, href, icon: Icon, openInNewTab }) => (
-            <a
-              key={label}
-              href={href}
-              target={openInNewTab ? "_blank" : undefined}
-              rel={openInNewTab ? "noopener noreferrer" : undefined}
-              aria-label={`${label}: ${value}`}
-              className="connect-method"
-            >
-              <span className="connect-method-icon">
-                <Icon aria-hidden="true" />
-              </span>
-              <span className="connect-method-copy">
-                <strong>{label}</strong>
-                <span>{value}</span>
-              </span>
-            </a>
-          ))}
-        </div>
+        <button
+          type="button"
+          className="roll-btn"
+          onClick={handleCopyEmail}
+        >
+          {copyStatus === "copied" ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
+          <span className="roll-btn__label"><span>Copy email</span></span>
+        </button>
+
+        <a
+          href={`tel:${resumeData.phone.replace(/[^0-9+]/g, "")}`}
+          className="roll-btn"
+        >
+          <PhoneCall size={17} aria-hidden="true" />
+          <span className="roll-btn__label"><span>{resumeData.phone}</span></span>
+        </a>
       </div>
+
+      <p className="contact-copy-status" role="status">
+        {copyStatus === "copied" && "Email copied."}
+        {copyStatus === "failed" && <>Copy this address manually: <code>{resumeData.email}</code></>}
+      </p>
+
+      {/* <div className="contact-methods-row">
+        <a href={resumeData.github} target="_blank" rel="noreferrer" className="contact-chip">
+          <Github size={15} aria-hidden="true" /> GitHub
+        </a>
+        <a href={resumeData.linkedin} target="_blank" rel="noreferrer" className="contact-chip">
+          <Linkedin size={15} aria-hidden="true" /> LinkedIn
+        </a>
+        {resumeData.instagram && (
+          <a href={resumeData.instagram} target="_blank" rel="noreferrer" className="contact-chip">
+            <Instagram size={15} aria-hidden="true" /> Instagram
+          </a>
+        )}
+      </div> */}
     </section>
   );
 }

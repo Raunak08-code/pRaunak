@@ -133,26 +133,75 @@ export const resumeData: ResumeData = {
     platform: "Microsoft Learn",
     username: "raunak08",
     level: "Level 3",
-    completedModules: 3,
-    modules: [
+    paths: [
       {
-        title: "Plan with DevOps",
-        status: "Completed",
-        description: "Learned about DevOps culture, Agile planning, collaboration and planning projects using GitHub Projects.",
-        link: "https://learn.microsoft.com/en-gb/training/modules/plan-with-devops/"
+        id: "cloud",
+        shortTitle: "Azure fundamentals",
+        level: "Beginner",
+        duration: "56 min",
+        title: "Introduction to Cloud Infrastructure: Describe cloud concepts",
+        url: "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/",
+        summary: "Build a foundation in cloud computing, the benefits of cloud services, and common cloud service types.",
+        modules: [
+          {
+            title: "Describe cloud computing",
+            description: "Understand cloud computing, shared responsibility, deployment models, and consumption based pricing.",
+            link: "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/",
+            completed: true
+          },
+          {
+            title: "Describe the benefits of using cloud services",
+            description: "Learn about cloud availability, scalability, reliability, security, manageability, and sustainability.",
+            link: "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/",
+            completed: true
+          },
+          {
+            title: "Describe cloud service types",
+            description: "Compare IaaS, PaaS, and SaaS, including their benefits and common use cases.",
+            link: "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/",
+            completed: true
+          },
+        ],
       },
       {
-        title: "Develop with DevOps",
-        status: "Completed",
-        description: "Explored Git, GitHub Flow, source control, continuous integration, shift-left testing and shift-left security.",
-        link: "https://learn.microsoft.com/en-gb/training/modules/develop-with-devops/"
+        id: "devops",
+        shortTitle: "DevOps foundations",
+        title: "DevOps foundations: The core principles and practices",
+        url: "https://learn.microsoft.com/en-gb/training/paths/devops-foundations-core-principles-practices/",
+        summary: "Explore collaboration, agility, CI/CD, automation, and operational excellence across the application lifecycle.",
+        modules: [
+          {
+            title: "Discover DevOps",
+            description: "Explore the DevOps approach, culture, goals, benefits, and application lifecycle.",
+            link: "https://learn.microsoft.com/en-us/training/modules/discover-devops/",
+            completed: true
+          },
+          {
+            title: "Plan with DevOps",
+            description: "Plan software development with agile practices and GitHub Projects.",
+            link: "https://learn.microsoft.com/en-us/training/modules/plan-with-devops/",
+            completed: true
+          },
+          {
+            title: "Develop with DevOps",
+            description: "Use Git and GitHub, continuous integration, shift-left testing, and security.",
+            link: "https://learn.microsoft.com/en-us/training/modules/develop-with-devops/",
+            completed: true
+          },
+          {
+            title: "Deliver with DevOps",
+            description: "Build CI/CD workflows with GitHub Actions and infrastructure as code.",
+            link: "https://learn.microsoft.com/en-us/training/modules/deliver-with-devops/",
+            completed: true
+          },
+          {
+            title: "Operate with DevOps",
+            description: "Learn operational excellence, observability, monitoring, SRE, and platform engineering.",
+            link: "https://learn.microsoft.com/en-us/training/modules/operate-with-devops/",
+            completed: true
+          },
+        ],
       },
-      {
-        title: "Deliver with DevOps",
-        status: "Completed",
-        description: "Explored continuous delivery, Infrastructure as Code, deployment practices and CI/CD workflows using GitHub Actions.",
-        link: "https://learn.microsoft.com/en-gb/training/modules/deliver-with-devops/"
-      }
     ]
   },
   certificationsList: [

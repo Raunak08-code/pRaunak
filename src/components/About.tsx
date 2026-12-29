@@ -1,8 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { resumeData } from "../data";
+import { audioEngine } from "../lib/audio";
+import {
+  captureScrollReturn,
+  clampUnit,
+  REDUCED_MOTION,
+  restoreScrollReturn,
+  stickyScrollProgress,
+  type ScrollReturn,
+} from "../lib/viewport";
 import Learning from "./Learning";
 import RoadAhead from "./RoadAhead";
+import SkyAtmosphere from "./SkyAtmosphere";
 
 type AboutPanel = "learning" | "road-ahead" | "certifications" | null;
 
@@ -46,181 +56,225 @@ const actionItems = [
   ["contact", "Get in Touch"],
 ] as const;
 
+const STATEMENT_WORDS =
+  "I build cloud-native platforms that turn fragile deployments into calm, reliable systems.".split(
+    " ",
+  );
+
 export default function About() {
   const [activePanel, setActivePanel] = useState<AboutPanel>(null);
-  const aboutScrollY = useRef(0);
-  const detailPageRef = useRef<HTMLDivElement>(null);
-  const hadActivePanel = useRef(false);
-  const restoreAboutScroll = useRef(true);
+  const [scrubProgress, setScrubProgress] = useState(0);
+  const [paintProgress, setPaintProgress] = useState(0);
+  const aboutRef = useRef<HTMLElement>(null);
+  const paintRef = useRef<HTMLDivElement>(null);
+  const paintStickyRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const returnPosition = useRef<ScrollReturn | null>(null);
+
+  useEffect(() => {
+    const motion = window.matchMedia(REDUCED_MOTION);
+    let initialized = false;
+    let brushPlayed = false;
+    const onScroll = () => {
+      if (motion.matches) return;
+
+      if (aboutRef.current) {
+        const rect = aboutRef.current.getBoundingClientRect();
+        const revealDistance = window.innerHeight * 0.85;
+        const p = clampUnit(1 - rect.top / revealDistance);
+        setScrubProgress(p);
+      }
+      if (paintRef.current && paintStickyRef.current) {
+        const p = stickyScrollProgress(paintRef.current, paintStickyRef.current);
+        setPaintProgress(p);
+        if (p >= 0.2 && !brushPlayed) {
+          brushPlayed = true;
+          if (initialized) audioEngine.playSfx("brush");
+        } else if (p < 0.05) {
+          brushPlayed = false;
+        }
+      }
+      initialized = true;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    motion.addEventListener("change", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      motion.removeEventListener("change", onScroll);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     if (activePanel) {
-      detailPageRef.current?.scrollTo(0, 0);
-      hadActivePanel.current = true;
-      return;
-    }
-
-    if (hadActivePanel.current) {
-      if (restoreAboutScroll.current) {
-        const scrollContainer = document.getElementById("app-content");
-        if (scrollContainer) scrollContainer.scrollTop = aboutScrollY.current;
-        else window.scrollTo(0, aboutScrollY.current);
-      }
-      hadActivePanel.current = false;
-      restoreAboutScroll.current = true;
+      dialogRef.current?.showModal();
+    } else if (returnPosition.current) {
+      restoreScrollReturn(returnPosition.current);
+      returnPosition.current = null;
     }
   }, [activePanel]);
 
   useEffect(() => {
     if (!activePanel) return;
-    const closeForSectionNavigation = () => {
-      const destination = window.location.hash.replace(/^#\/?/, "");
-      if (destination === "about") return;
-      restoreAboutScroll.current = false;
+    const onHash = () => {
+      returnPosition.current = null;
       setActivePanel(null);
     };
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        restoreAboutScroll.current = true;
-        setActivePanel(null);
-      }
-    };
-    window.addEventListener("hashchange", closeForSectionNavigation);
-    window.addEventListener("keydown", closeOnEscape);
-    return () => {
-      window.removeEventListener("hashchange", closeForSectionNavigation);
-      window.removeEventListener("keydown", closeOnEscape);
-    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
   }, [activePanel]);
 
-  if (activePanel) {
-    const panelTitles = {
-      learning: "Microsoft Learn",
-      "road-ahead": "Road Ahead",
-      certifications: "Certifications and Activities",
-    } as const;
-
-    return (
-      <div
-        ref={detailPageRef}
-        className="about-detail-page"
-        role="dialog"
-        aria-modal="true"
-        aria-label={panelTitles[activePanel]}
-      >
-        <div className="about-detail-toolbar">
-          <button
-            type="button"
-            className="about-detail-close"
-            onClick={() => {
-              restoreAboutScroll.current = true;
-              setActivePanel(null);
-            }}
-            aria-label="Back to About"
-          >
-            <ArrowLeft aria-hidden="true" />
-            <span>Back to About</span>
-          </button>
-        </div>
-        {activePanel === "learning" && <Learning />}
-        {activePanel === "road-ahead" && <RoadAhead />}
-        {activePanel === "certifications" && (
-          <section className="about-panel-content">
-            <p className="about-kicker">Credentials &amp; community</p>
-            <h1>Certifications &amp; Activities</h1>
-            <div className="about-panel-list">
-              {[...resumeData.certificationsList, ...resumeData.extraActivities].map((item) => (
-                <p key={item}>{item}</p>
-              ))}
-            </div>
-          </section>
-        )}
-      </div>
-    );
-  }
+  const closePanel = () => {
+    audioEngine.playSfx("whoosh");
+    setActivePanel(null);
+  };
 
   return (
-    <section id="about" className="about-page">
-      <header className="about-heading">
-        <p className="about-kicker">About me</p>
-        <h1>An Engineer on a Mission.</h1>
-      </header>
+    <>
+      <section ref={aboutRef} id="about" className="about-scene">
+        <p className="chapter-kicker">About me</p>
 
-      <div className="about-layout">
-        <div className="about-left-column">
-          <div className="about-intro">
+        <h2 className="about-scrub-statement" aria-label={STATEMENT_WORDS.join(" ")}>
+          {STATEMENT_WORDS.map((word, idx) => {
+            const threshold = idx / STATEMENT_WORDS.length;
+            const visible = Math.min(1, Math.max(0.18, (scrubProgress - threshold * 0.72) * 3.8));
+            return (
+              <span
+                key={`${word}-${idx}`}
+                className="scrub-word"
+                style={{ "--word-reveal": visible } as React.CSSProperties}
+              >
+                {word}{" "}
+              </span>
+            );
+          })}
+        </h2>
+
+        <span className="about-hand">an engineer on a mission ↵</span>
+
+        <div className="about-grid">
+          <div className="about-bio">
             <p>
               I build cloud-native platforms and automation systems that make
               software infrastructure more reliable, observable, and scalable.
             </p>
             <p>
-              From GlassBox, an observability platform monitoring system health,
-              to NorthStar, a DevOps analytics platform bringing development
-              activity, build history, and delivery insights together, I explore
-              ways to make infrastructure and software workflows easier to
-              understand and improve.
-            </p>
-            <p>
-              GlassBox combines metrics, dashboards, and multi-container
-              monitoring. NorthStar is evolving toward a broader view of
-              development and engineering delivery insights.
+              From <strong>GlassBox</strong>, an observability platform monitoring
+              system health, to <strong>NorthStar</strong>, a DevOps analytics
+              platform bringing development activity, build history, and delivery
+              insights together, I explore ways to make infrastructure and
+              software workflows easier to understand and improve.
             </p>
             <p>
               My mission is to engineer infrastructure that empowers developers
               to build, deploy, and operate software with confidence.
             </p>
+
+            <div className="about-pills" aria-label="More about Raunak">
+              {actionItems.map(([panel, label]) =>
+                panel === "contact" ? (
+                  <a key={panel} href="#contact" className="about-pill-btn">
+                    {label} <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <button
+                    key={panel}
+                    type="button"
+                    className="about-pill-btn"
+                    onClick={(event) => {
+                      audioEngine.playSfx("whoosh");
+                      returnPosition.current = captureScrollReturn(event.currentTarget);
+                      setActivePanel(panel);
+                    }}
+                  >
+                    {label} <ArrowUpRight size={15} aria-hidden="true" />
+                  </button>
+                ),
+              )}
+            </div>
           </div>
 
-          <div className="about-action-list" aria-label="More about Raunak">
-            {actionItems.map(([panel, label]) => panel === "contact" ? (
-              <a
-                key={panel}
-                href="#contact"
-                className="about-action-pill"
-                onClick={(event) => {
-                  event.preventDefault();
-                  window.location.hash = "#contact";
-                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-                }}
-              >
-                {label}<span aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <button
-                key={panel}
-                type="button"
-                className="about-action-pill"
-                onClick={() => {
-                  aboutScrollY.current =
-                    document.getElementById("app-content")?.scrollTop ??
-                    window.scrollY;
-                  restoreAboutScroll.current = true;
-                  setActivePanel(panel);
-                }}
-              >
-                {label}<span aria-hidden="true">↗</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <section className="about-offerings" aria-labelledby="about-offerings-title">
-          <p className="about-kicker">Capabilities</p>
-          <h2 id="about-offerings-title">What I Do</h2>
-          <div className="about-offerings-grid">
-            {offerings.map((offering, index) => (
-              <article className="about-offering" key={offering.title}>
-                <span className="about-offering-number">0{index + 1}</span>
-                <div>
+          <div>
+            <p className="chapter-kicker">What I Do</p>
+            <div className="offerings-grid">
+              {offerings.map((offering, index) => (
+                <article className="offering-card" key={offering.title}>
+                  <span className="offering-card__num">0{index + 1}</span>
                   <h3>{offering.title}</h3>
                   <p>{offering.description}</p>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
+
+      {/* SVG Paint Wipe Transition into Work */}
+      <div
+        ref={paintRef}
+        className="paint-scene"
+        aria-hidden="true"
+        style={{ "--paint": paintProgress } as React.CSSProperties}
+      >
+        <div ref={paintStickyRef} className="paint-scene__sticky">
+          <svg
+            className="paint-scene__svg"
+            viewBox="0 0 1000 1000"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M -60 120 Q 520 40 1080 140 T -60 320 T 1080 500 T -60 700 T 1080 880 T -60 1020"
+              fill="none"
+              stroke="var(--work-sky)"
+              strokeWidth="290"
+              strokeLinecap="round"
+              pathLength={1}
+              strokeDasharray={1}
+              strokeDashoffset={Math.max(0, 1 - paintProgress * 1.15)}
+            />
+          </svg>
+          <div className="paint-scene__caption">
+            [ Selected Work ]
+          </div>
+        </div>
       </div>
 
-    </section>
+      {activePanel && (
+        <dialog
+          ref={dialogRef}
+          className="about-detail-page"
+          aria-label={actionItems.find(([panel]) => panel === activePanel)?.[1]}
+          data-lenis-prevent
+          onCancel={(event) => {
+            event.preventDefault();
+            closePanel();
+          }}
+        >
+          <SkyAtmosphere />
+          <div className="about-detail-toolbar">
+            <button type="button" className="about-detail-close" onClick={closePanel}>
+              <ArrowLeft size={16} aria-hidden="true" />
+              <span>Back to About</span>
+            </button>
+          </div>
+
+          {activePanel === "learning" && <Learning />}
+          {activePanel === "road-ahead" && <RoadAhead />}
+          {activePanel === "certifications" && (
+            <section className="about-panel-content">
+              <p className="chapter-kicker">Credentials &amp; community</p>
+              <h1>Certifications &amp; Activities</h1>
+              <div className="about-panel-list">
+                {[...resumeData.certificationsList, ...resumeData.extraActivities].map((item) => (
+                  <p key={item}>{item}</p>
+                ))}
+              </div>
+            </section>
+          )}
+        </dialog>
+      )}
+    </>
   );
 }

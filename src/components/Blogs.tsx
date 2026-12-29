@@ -1,16 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BookMarked,
-  Calendar,
-  Minus,
-  Plus,
-  X,
-} from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowLeft, ArrowRight, BookMarked, Calendar, X } from "lucide-react";
 import { blogPosts } from "../data";
+import { audioEngine } from "../lib/audio";
+import { captureScrollReturn, restoreScrollReturn, type ScrollReturn } from "../lib/viewport";
 import type { BlogPost } from "../types";
+import CircularDeck from "./CircularDeck";
 
 function renderInline(text: string) {
   return text.split(/(\*\*.*?\*\*|`.*?`|\*.*?\*)/g).map((part, index) => {
@@ -51,195 +46,193 @@ function renderMarkdown(text: string) {
       codeContent.push(line);
       return null;
     }
-    if (line.startsWith("# ")) {
-      return <h2 key={index}>{renderInline(line.slice(2))}</h2>;
-    }
-    if (line.startsWith("## ")) {
-      return <h3 key={index}>{renderInline(line.slice(3))}</h3>;
-    }
-    if (line.startsWith("### ")) {
-      return <h4 key={index}>{renderInline(line.slice(4))}</h4>;
-    }
+    if (line.startsWith("# ")) return <h2 key={index}>{renderInline(line.slice(2))}</h2>;
+    if (line.startsWith("## ")) return <h3 key={index}>{renderInline(line.slice(3))}</h3>;
+    if (line.startsWith("### ")) return <h4 key={index}>{renderInline(line.slice(4))}</h4>;
     if (line.trim() === "---") return <hr key={index} />;
-    if (line.startsWith("> ")) {
-      return <blockquote key={index}>{renderInline(line.slice(2))}</blockquote>;
-    }
-    if (line.startsWith("- ")) {
-      return <p className="blog-list-item" key={index}>{renderInline(line.slice(2))}</p>;
-    }
+    if (line.startsWith("> ")) return <blockquote key={index}>{renderInline(line.slice(2))}</blockquote>;
+    if (line.startsWith("- ")) return <p key={index}>• {renderInline(line.slice(2))}</p>;
     const numbered = line.match(/^(\d+)\.\s+(.*)$/);
     if (numbered) {
       return (
-        <p className="blog-list-item blog-numbered-item" key={index}>
-          <span>{numbered[1]}.</span>{renderInline(numbered[2])}
+        <p key={index}>
+          <strong>{numbered[1]}.</strong> {renderInline(numbered[2])}
         </p>
       );
     }
-    if (!line.trim()) return <div className="blog-paragraph-space" key={index} />;
+    if (!line.trim()) return null;
     return <p key={index}>{renderInline(line)}</p>;
   });
 }
 
-function BlogCard({
-  post,
-  onReadMore,
-}: {
-  post: BlogPost;
-  onReadMore: (post: BlogPost) => void;
-}) {
-  const [minimized, setMinimized] = useState(false);
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.3 }}
-      className={`blog-card${minimized ? " is-minimized" : ""}`}
-    >
-      <header className="blog-card-header">
-        {post.date && <div className="blog-card-date">
-          <Calendar aria-hidden="true" />
-          <time>{post.date}</time>
-        </div>}
-        <button
-          type="button"
-          className="blog-minimize"
-          aria-label={`${minimized ? "Expand" : "Minimize"} ${post.title} card`}
-          aria-expanded={!minimized}
-          onClick={() => setMinimized((value) => !value)}
-        >
-          {minimized ? <Plus aria-hidden="true" /> : <Minus aria-hidden="true" />}
-        </button>
-      </header>
-
-      <h2>{post.title}</h2>
-      {!minimized && (
-        <>
-          <p className="blog-card-description">{post.excerpt}</p>
-          <button type="button" className="blog-read-more" onClick={() => onReadMore(post)}>
-            Read More <ArrowRight aria-hidden="true" />
-          </button>
-        </>
-      )}
-    </motion.article>
-  );
-}
+const sortedBlogPosts = [...blogPosts].sort((a, b) => {
+  if (!a.date) return b.date ? -1 : 0;
+  if (!b.date) return 1;
+  return new Date(b.date).getTime() - new Date(a.date).getTime();
+});
 
 export default function Blogs() {
+  const [activePost, setActivePost] = useState(0);
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const detailScrollRef = useRef<HTMLDivElement>(null);
-  const previousScrollTop = useRef(0);
-  const hasOpenedPost = useRef(false);
-
-  const sortedBlogPosts = [...blogPosts].sort((a, b) => {
-    if (!a.date) return b.date ? -1 : 0;
-    if (!b.date) return 1;
-    return new Date(b.date).getTime() - new Date(a.date).getTime();
-  });
-
-  const openPost = (post: BlogPost) => {
-    previousScrollTop.current =
-      document.getElementById("app-content")?.scrollTop ?? window.scrollY;
-    setSelectedPost(post);
-  };
+  const backButtonRef = useRef<HTMLButtonElement>(null);
+  const returnPosition = useRef<ScrollReturn | null>(null);
+  const reducedMotion = useReducedMotion();
 
   useLayoutEffect(() => {
-    if (selectedPost) {
-      detailScrollRef.current?.scrollTo(0, 0);
-      hasOpenedPost.current = true;
-      return;
-    }
-    if (!hasOpenedPost.current) return;
-    const scrollContainer = document.getElementById("app-content");
-    if (scrollContainer) scrollContainer.scrollTop = previousScrollTop.current;
-    else window.scrollTo(0, previousScrollTop.current);
-    hasOpenedPost.current = false;
+    const dialog = dialogRef.current;
+    if (!selectedPost || !dialog) return;
+    if (!dialog.open) dialog.showModal();
+    detailScrollRef.current?.scrollTo(0, 0);
+    backButtonRef.current?.focus({ preventScroll: true });
   }, [selectedPost]);
 
   useEffect(() => {
     if (!selectedPost) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedPost(null);
+    const closeOnNavigation = () => {
+      returnPosition.current = null;
+      setSelectedPost(null);
     };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
+    window.addEventListener("hashchange", closeOnNavigation);
+    return () => window.removeEventListener("hashchange", closeOnNavigation);
   }, [selectedPost]);
 
   return (
-    <section id="blogs" className="blogs-page">
-      <div className="blogs-shell">
-        <header className="blogs-heading">
-          <p className="blog-kicker">Writing &amp; field notes</p>
-          <h1>Blog</h1>
+    <CircularDeck
+      id="blogs"
+      className="blogs-scene"
+      label="Writing and Field Notes"
+      itemName="article"
+      items={sortedBlogPosts}
+      active={activePost}
+      setActive={setActivePost}
+      header={(
+        <header className="blogs-scene__head">
+          <div>
+            <p className="chapter-kicker">Writing &amp; Field Notes</p>
+            <h2>From the blog.</h2>
+          </div>
+          <span>honest notes from real builds</span>
         </header>
-
-        <div className="blogs-grid">
-          {sortedBlogPosts.map((post) => (
-            <BlogCard key={post.id} post={post} onReadMore={openPost} />
-          ))}
+      )}
+      renderBody={(post) => (
+        <div>
+          <div className="rblog-card__meta">
+            {post.date && (
+              <>
+                <Calendar size={13} aria-hidden="true" />
+                <time>{post.date}</time>
+                <span>·</span>
+              </>
+            )}
+            <span>{post.readTime}</span>
+          </div>
+          <h3>{post.title}</h3>
+          <p className="deck__desc">{post.excerpt}</p>
         </div>
-      </div>
-
-      <AnimatePresence>
-        {selectedPost && (
-          <motion.div
-            className="blog-detail-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
+      )}
+      renderFooter={(post) => (
+        <button
+          type="button"
+          className="rblog-card__btn"
+          onClick={(event) => {
+            audioEngine.playSfx("whoosh");
+            returnPosition.current = captureScrollReturn(event.currentTarget);
+            setSelectedPost(post);
+          }}
+        >
+          Read More <ArrowRight size={14} aria-hidden="true" />
+        </button>
+      )}
+    >
+      <dialog
+        ref={dialogRef}
+        className="blog-detail-overlay"
+        aria-labelledby="blog-detail-title"
+        onCancel={(event) => {
+          event.preventDefault();
+          setSelectedPost(null);
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) setSelectedPost(null);
+        }}
+      >
+        <AnimatePresence
+          onExitComplete={() => {
+            dialogRef.current?.close();
+            const position = returnPosition.current;
+            if (position) {
+              restoreScrollReturn(position);
+              returnPosition.current = null;
+            }
+          }}
+        >
+          {selectedPost && (
             <motion.div
               ref={detailScrollRef}
               className="blog-detail-view"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 12 }}
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="blog-detail-title"
+              initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.98 }}
+              transition={reducedMotion ? { duration: 0 } : undefined}
+              data-lenis-prevent
             >
               <header className="blog-detail-toolbar">
-                <button type="button" onClick={() => setSelectedPost(null)} className="blog-back-button">
-                  <ArrowLeft aria-hidden="true" /> Back to Blog
+                <button
+                  ref={backButtonRef}
+                  type="button"
+                  onClick={() => setSelectedPost(null)}
+                  className="blog-back-button"
+                >
+                  <ArrowLeft size={15} aria-hidden="true" /> Back to Blog
                 </button>
-                <div className="blog-detail-brand">
-                  <BookMarked aria-hidden="true" />
+                <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.85rem", fontWeight: 600 }}>
+                  <BookMarked size={15} aria-hidden="true" />
                   <span>Article</span>
                 </div>
                 <button
                   type="button"
                   className="blog-close-button"
                   onClick={() => setSelectedPost(null)}
-                  aria-label="Close article and return to blog"
+                  aria-label="Close article"
                 >
-                  <X aria-hidden="true" />
+                  <X size={16} aria-hidden="true" />
                 </button>
               </header>
 
               <article className="blog-article">
                 <div className="blog-article-meta">
-                  {selectedPost.date && <>
-                    <Calendar aria-hidden="true" />
-                    <time>{selectedPost.date}</time>
-                  </>}
+                  {selectedPost.date && (
+                    <>
+                      <Calendar size={14} aria-hidden="true" />
+                      <time>{selectedPost.date}</time>
+                      <span>·</span>
+                    </>
+                  )}
                   <span>{selectedPost.readTime}</span>
                 </div>
                 <h1 id="blog-detail-title">{selectedPost.title}</h1>
                 <div className="blog-article-tags">
-                  {selectedPost.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                  {selectedPost.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
                 </div>
-                <div className="markdown-body blog-article-content">
+                <div className="blog-article-content">
                   {renderMarkdown(selectedPost.content)}
                 </div>
-                <button type="button" className="blog-article-close" onClick={() => setSelectedPost(null)}>
+                <button
+                  type="button"
+                  className="blog-article-close"
+                  onClick={() => setSelectedPost(null)}
+                >
                   Close article
                 </button>
               </article>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </section>
+          )}
+        </AnimatePresence>
+      </dialog>
+    </CircularDeck>
   );
 }
